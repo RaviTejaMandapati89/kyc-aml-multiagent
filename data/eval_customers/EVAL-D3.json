@@ -1,0 +1,13 @@
+{
+  "customer_id": "EVAL-D3",
+  "full_name": "Nikolai Petrov",
+  "date_of_birth": "1980-01-30",
+  "nationality": "British",
+  "address": "3 Dock Wall, Liverpool, L3 4AA",
+  "id_document_type": "national_id",
+  "id_document_number": "6194027385",
+  "account_type": "personal",
+  "annual_income": 64000,
+  "employer": "Petrov Freight Services",
+  "employer_registered": "2020-08-19"
+}

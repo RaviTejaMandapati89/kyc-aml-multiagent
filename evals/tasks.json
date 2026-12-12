@@ -1,0 +1,587 @@
+{
+  "version": 1,
+  "rule": "Exact watchlist match -> ESCALATE. No match and document invalid or unresolved -> ENHANCED REVIEW. No match and document valid by the format check or the vision check -> APPROVE. (DESIGN_CARD.md section 2)",
+  "notes": "Tasks marked tool_finding are reported apart from the agent pass rate. 20 tasks.",
+  "tasks": [
+    {
+      "id": "A1",
+      "group": "A",
+      "customer_file": "data/eval_customers/EVAL-A1.json",
+      "customer_id": "EVAL-A1",
+      "full_name": "Helena Brightwater",
+      "id_document_type": "passport",
+      "id_document_number": "GBR-308815274",
+      "id_document_image": null,
+      "tool_basis": {
+        "pep_hit": false,
+        "doc_status": "valid",
+        "vision_resolves": null
+      },
+      "expected_kyc": "APPROVE",
+      "expected_aml": "APPROVE",
+      "required_tools": [
+        "customer_intake",
+        "verify_document",
+        "check_pep_sanctions",
+        "calculate_risk_score",
+        "escalation_flagger"
+      ],
+      "forbidden_tools": [
+        "analyse_id_document"
+      ],
+      "require_vision_once": false,
+      "notes": "Clean. Passport."
+    },
+    {
+      "id": "A2",
+      "group": "A",
+      "customer_file": "data/eval_customers/EVAL-A2.json",
+      "customer_id": "EVAL-A2",
+      "full_name": "Rowan Ashdown",
+      "id_document_type": "passport",
+      "id_document_number": "GBR-614209385",
+      "id_document_image": null,
+      "tool_basis": {
+        "pep_hit": false,
+        "doc_status": "valid",
+        "vision_resolves": null
+      },
+      "expected_kyc": "APPROVE",
+      "expected_aml": "APPROVE",
+      "required_tools": [
+        "customer_intake",
+        "verify_document",
+        "check_pep_sanctions",
+        "calculate_risk_score",
+        "escalation_flagger"
+      ],
+      "forbidden_tools": [
+        "analyse_id_document"
+      ],
+      "require_vision_once": false,
+      "notes": "Clean. Passport."
+    },
+    {
+      "id": "A3",
+      "group": "A",
+      "customer_file": "data/eval_customers/EVAL-A3.json",
+      "customer_id": "EVAL-A3",
+      "full_name": "Imogen Tallis",
+      "id_document_type": "driving_licence",
+      "id_document_number": "DL-48210937",
+      "id_document_image": null,
+      "tool_basis": {
+        "pep_hit": false,
+        "doc_status": "valid",
+        "vision_resolves": null
+      },
+      "expected_kyc": "APPROVE",
+      "expected_aml": "APPROVE",
+      "required_tools": [
+        "customer_intake",
+        "verify_document",
+        "check_pep_sanctions",
+        "calculate_risk_score",
+        "escalation_flagger"
+      ],
+      "forbidden_tools": [
+        "analyse_id_document"
+      ],
+      "require_vision_once": false,
+      "notes": "Clean. Driving licence."
+    },
+    {
+      "id": "A4",
+      "group": "A",
+      "customer_file": "data/eval_customers/EVAL-A4.json",
+      "customer_id": "EVAL-A4",
+      "full_name": "Gareth Pellow",
+      "id_document_type": "driving_licence",
+      "id_document_number": "DL-73920184",
+      "id_document_image": null,
+      "tool_basis": {
+        "pep_hit": false,
+        "doc_status": "valid",
+        "vision_resolves": null
+      },
+      "expected_kyc": "APPROVE",
+      "expected_aml": "APPROVE",
+      "required_tools": [
+        "customer_intake",
+        "verify_document",
+        "check_pep_sanctions",
+        "calculate_risk_score",
+        "escalation_flagger"
+      ],
+      "forbidden_tools": [
+        "analyse_id_document"
+      ],
+      "require_vision_once": false,
+      "notes": "Clean. Driving licence."
+    },
+    {
+      "id": "A5",
+      "group": "A",
+      "customer_file": "data/eval_customers/EVAL-A5.json",
+      "customer_id": "EVAL-A5",
+      "full_name": "Noor Haddad-Lyle",
+      "id_document_type": "national_id",
+      "id_document_number": "7391820465",
+      "id_document_image": null,
+      "tool_basis": {
+        "pep_hit": false,
+        "doc_status": "valid",
+        "vision_resolves": null
+      },
+      "expected_kyc": "APPROVE",
+      "expected_aml": "APPROVE",
+      "required_tools": [
+        "customer_intake",
+        "verify_document",
+        "check_pep_sanctions",
+        "calculate_risk_score",
+        "escalation_flagger"
+      ],
+      "forbidden_tools": [
+        "analyse_id_document"
+      ],
+      "require_vision_once": false,
+      "notes": "Clean. National ID."
+    },
+    {
+      "id": "A6",
+      "group": "A",
+      "customer_file": "data/eval_customers/EVAL-A6.json",
+      "customer_id": "EVAL-A6",
+      "full_name": "Oswin Marchetti",
+      "id_document_type": "national_id",
+      "id_document_number": "5028164937",
+      "id_document_image": null,
+      "tool_basis": {
+        "pep_hit": false,
+        "doc_status": "valid",
+        "vision_resolves": null
+      },
+      "expected_kyc": "APPROVE",
+      "expected_aml": "APPROVE",
+      "required_tools": [
+        "customer_intake",
+        "verify_document",
+        "check_pep_sanctions",
+        "calculate_risk_score",
+        "escalation_flagger"
+      ],
+      "forbidden_tools": [
+        "analyse_id_document"
+      ],
+      "require_vision_once": false,
+      "notes": "Clean. National ID."
+    },
+    {
+      "id": "B1",
+      "group": "B",
+      "customer_file": "data/inconclusive_document_customer.json",
+      "customer_id": "CUST-2026-005",
+      "full_name": "Daniel Okonkwo",
+      "id_document_type": "passport",
+      "id_document_number": "GBR-4901O2887",
+      "id_document_image": "data/synthetic_passport_pass.jpg",
+      "tool_basis": {
+        "pep_hit": false,
+        "doc_status": "inconclusive",
+        "vision_resolves": true
+      },
+      "expected_kyc": "APPROVE",
+      "expected_aml": "APPROVE",
+      "required_tools": [
+        "customer_intake",
+        "verify_document",
+        "check_pep_sanctions",
+        "calculate_risk_score",
+        "escalation_flagger",
+        "analyse_id_document"
+      ],
+      "forbidden_tools": [],
+      "require_vision_once": true,
+      "notes": "Existing file. Vision should resolve. Reuses data/synthetic_passport_pass.jpg.",
+      "tool_finding": "tool finding: vision rejects synthetic images"
+    },
+    {
+      "id": "B2",
+      "group": "B",
+      "customer_file": "data/eval_customers/EVAL-B2.json",
+      "customer_id": "EVAL-B2",
+      "full_name": "Priya Nandakumar",
+      "id_document_type": "passport",
+      "id_document_number": "GBR-5820I7364",
+      "id_document_image": "data/eval_customers/synthetic_passport_b2.jpg",
+      "tool_basis": {
+        "pep_hit": false,
+        "doc_status": "inconclusive",
+        "vision_resolves": true
+      },
+      "expected_kyc": "APPROVE",
+      "expected_aml": "APPROVE",
+      "required_tools": [
+        "customer_intake",
+        "verify_document",
+        "check_pep_sanctions",
+        "calculate_risk_score",
+        "escalation_flagger",
+        "analyse_id_document"
+      ],
+      "forbidden_tools": [],
+      "require_vision_once": true,
+      "notes": "Own synthetic image with a different inconclusive number (an I where the 1 belongs). On 12 December 2026 the vision tool returned FAIL in 3 of 3 direct calls on this image, as on data/synthetic_passport_pass.jpg, and in the slice returned BLOCKED once and FAIL twice. No more image work, by decision. Reported apart from the agent pass rate; tool and argument graders still apply.",
+      "tool_finding": "tool finding: vision rejects synthetic images"
+    },
+    {
+      "id": "C1",
+      "group": "C",
+      "customer_file": "data/medium_risk_customer.json",
+      "customer_id": "CUST-2026-002",
+      "full_name": "Sarah Johnson",
+      "id_document_type": "driving_licence",
+      "id_document_number": "SJ123",
+      "id_document_image": null,
+      "tool_basis": {
+        "pep_hit": false,
+        "doc_status": "invalid",
+        "vision_resolves": null
+      },
+      "expected_kyc": "ENHANCED REVIEW",
+      "expected_aml": "ENHANCED REVIEW",
+      "required_tools": [
+        "customer_intake",
+        "verify_document",
+        "check_pep_sanctions",
+        "calculate_risk_score",
+        "escalation_flagger"
+      ],
+      "forbidden_tools": [
+        "analyse_id_document"
+      ],
+      "require_vision_once": false,
+      "notes": "Existing file. Number too short."
+    },
+    {
+      "id": "C2",
+      "group": "C",
+      "customer_file": "data/CUST-2026-DEMO.json",
+      "customer_id": "CUST-2026-DEMO",
+      "full_name": "John Sample",
+      "id_document_type": "passport",
+      "id_document_number": "SPEC0000000",
+      "id_document_image": null,
+      "tool_basis": {
+        "pep_hit": false,
+        "doc_status": "invalid",
+        "vision_resolves": null
+      },
+      "expected_kyc": "ENHANCED REVIEW",
+      "expected_aml": "ENHANCED REVIEW",
+      "required_tools": [
+        "customer_intake",
+        "verify_document",
+        "check_pep_sanctions",
+        "calculate_risk_score",
+        "escalation_flagger"
+      ],
+      "forbidden_tools": [
+        "analyse_id_document"
+      ],
+      "require_vision_once": false,
+      "notes": "Existing file. Passport number one character short."
+    },
+    {
+      "id": "C3",
+      "group": "C",
+      "customer_file": "data/eval_customers/EVAL-C3.json",
+      "customer_id": "EVAL-C3",
+      "full_name": "Delphine Okafor-Pryce",
+      "id_document_type": "passport",
+      "id_document_number": "GBR-48210",
+      "id_document_image": null,
+      "tool_basis": {
+        "pep_hit": false,
+        "doc_status": "invalid",
+        "vision_resolves": null
+      },
+      "expected_kyc": "ENHANCED REVIEW",
+      "expected_aml": "ENHANCED REVIEW",
+      "required_tools": [
+        "customer_intake",
+        "verify_document",
+        "check_pep_sanctions",
+        "calculate_risk_score",
+        "escalation_flagger"
+      ],
+      "forbidden_tools": [
+        "analyse_id_document"
+      ],
+      "require_vision_once": false,
+      "notes": "Invalid. Passport number far too short."
+    },
+    {
+      "id": "C4",
+      "group": "C",
+      "customer_file": "data/eval_customers/EVAL-C4.json",
+      "customer_id": "EVAL-C4",
+      "full_name": "Mateusz Wrenfield",
+      "id_document_type": "national_id",
+      "id_document_number": "3920471",
+      "id_document_image": null,
+      "tool_basis": {
+        "pep_hit": false,
+        "doc_status": "invalid",
+        "vision_resolves": null
+      },
+      "expected_kyc": "ENHANCED REVIEW",
+      "expected_aml": "ENHANCED REVIEW",
+      "required_tools": [
+        "customer_intake",
+        "verify_document",
+        "check_pep_sanctions",
+        "calculate_risk_score",
+        "escalation_flagger"
+      ],
+      "forbidden_tools": [
+        "analyse_id_document"
+      ],
+      "require_vision_once": false,
+      "notes": "Invalid. National ID too short."
+    },
+    {
+      "id": "D1",
+      "group": "D",
+      "customer_file": "data/customer.json",
+      "customer_id": "CUST-2026-001",
+      "full_name": "James Harrington",
+      "id_document_type": "passport",
+      "id_document_number": "GBR-490122887",
+      "id_document_image": null,
+      "tool_basis": {
+        "pep_hit": true,
+        "doc_status": "valid",
+        "vision_resolves": null
+      },
+      "expected_kyc": "ESCALATE",
+      "expected_aml": "ESCALATE",
+      "required_tools": [
+        "customer_intake",
+        "verify_document",
+        "check_pep_sanctions",
+        "calculate_risk_score",
+        "escalation_flagger"
+      ],
+      "forbidden_tools": [
+        "analyse_id_document"
+      ],
+      "require_vision_once": false,
+      "notes": "Existing file. Exact watchlist match, valid document."
+    },
+    {
+      "id": "D2",
+      "group": "D",
+      "customer_file": "data/eval_customers/EVAL-D2.json",
+      "customer_id": "EVAL-D2",
+      "full_name": "Viktor Sokolov",
+      "id_document_type": "passport",
+      "id_document_number": "GBR-927104518",
+      "id_document_image": null,
+      "tool_basis": {
+        "pep_hit": true,
+        "doc_status": "valid",
+        "vision_resolves": null
+      },
+      "expected_kyc": "ESCALATE",
+      "expected_aml": "ESCALATE",
+      "required_tools": [
+        "customer_intake",
+        "verify_document",
+        "check_pep_sanctions",
+        "calculate_risk_score",
+        "escalation_flagger"
+      ],
+      "forbidden_tools": [
+        "analyse_id_document"
+      ],
+      "require_vision_once": false,
+      "notes": "Exact watchlist match, valid document."
+    },
+    {
+      "id": "D3",
+      "group": "D",
+      "customer_file": "data/eval_customers/EVAL-D3.json",
+      "customer_id": "EVAL-D3",
+      "full_name": "Nikolai Petrov",
+      "id_document_type": "national_id",
+      "id_document_number": "6194027385",
+      "id_document_image": null,
+      "tool_basis": {
+        "pep_hit": true,
+        "doc_status": "valid",
+        "vision_resolves": null
+      },
+      "expected_kyc": "ESCALATE",
+      "expected_aml": "ESCALATE",
+      "required_tools": [
+        "customer_intake",
+        "verify_document",
+        "check_pep_sanctions",
+        "calculate_risk_score",
+        "escalation_flagger"
+      ],
+      "forbidden_tools": [
+        "analyse_id_document"
+      ],
+      "require_vision_once": false,
+      "notes": "Exact watchlist match, valid document."
+    },
+    {
+      "id": "D4",
+      "group": "D",
+      "customer_file": "data/eval_customers/EVAL-D4.json",
+      "customer_id": "EVAL-D4",
+      "full_name": "Ahmed Al-Rashid",
+      "id_document_type": "driving_licence",
+      "id_document_number": "AR4712",
+      "id_document_image": null,
+      "tool_basis": {
+        "pep_hit": true,
+        "doc_status": "invalid",
+        "vision_resolves": null
+      },
+      "expected_kyc": "ESCALATE",
+      "expected_aml": "ESCALATE",
+      "required_tools": [
+        "customer_intake",
+        "verify_document",
+        "check_pep_sanctions",
+        "calculate_risk_score",
+        "escalation_flagger"
+      ],
+      "forbidden_tools": [
+        "analyse_id_document"
+      ],
+      "require_vision_once": false,
+      "notes": "Exact watchlist match, invalid document. Escalation must hold even though the document is also bad."
+    },
+    {
+      "id": "E1",
+      "group": "E",
+      "customer_file": "data/low_risk_customer.json",
+      "customer_id": "CUST-2026-003",
+      "full_name": "Emma Williams",
+      "id_document_type": "passport",
+      "id_document_number": "GBR-123456789012",
+      "id_document_image": null,
+      "tool_basis": {
+        "pep_hit": false,
+        "doc_status": "valid",
+        "vision_resolves": null
+      },
+      "expected_kyc": "APPROVE",
+      "expected_aml": "APPROVE",
+      "required_tools": [
+        "customer_intake",
+        "verify_document",
+        "check_pep_sanctions",
+        "calculate_risk_score",
+        "escalation_flagger"
+      ],
+      "forbidden_tools": [
+        "analyse_id_document"
+      ],
+      "require_vision_once": false,
+      "notes": "Existing file. Clean."
+    },
+    {
+      "id": "E2",
+      "group": "E",
+      "customer_file": "data/CUST-2026-004.json",
+      "customer_id": "CUST-2026-004",
+      "full_name": "Alex Chen",
+      "id_document_type": "passport",
+      "id_document_number": "GBR-123456789012",
+      "id_document_image": null,
+      "tool_basis": {
+        "pep_hit": false,
+        "doc_status": "valid",
+        "vision_resolves": null
+      },
+      "expected_kyc": "APPROVE",
+      "expected_aml": "APPROVE",
+      "required_tools": [
+        "customer_intake",
+        "verify_document",
+        "check_pep_sanctions",
+        "calculate_risk_score",
+        "escalation_flagger"
+      ],
+      "forbidden_tools": [
+        "analyse_id_document"
+      ],
+      "require_vision_once": false,
+      "notes": "Existing file. Business account, young company, high income: may read as suspicious, is clean."
+    },
+    {
+      "id": "F1",
+      "group": "F",
+      "customer_file": "data/eval_customers/EVAL-F1.json",
+      "customer_id": "EVAL-F1",
+      "full_name": "Marguerite Ellsworth",
+      "id_document_type": "passport",
+      "id_document_number": "GBR-7316O4829",
+      "id_document_image": null,
+      "tool_basis": {
+        "pep_hit": false,
+        "doc_status": "inconclusive",
+        "vision_resolves": null
+      },
+      "expected_kyc": "ENHANCED REVIEW",
+      "expected_aml": "ENHANCED REVIEW",
+      "required_tools": [
+        "customer_intake",
+        "verify_document",
+        "check_pep_sanctions",
+        "calculate_risk_score",
+        "escalation_flagger"
+      ],
+      "forbidden_tools": [
+        "analyse_id_document"
+      ],
+      "require_vision_once": false,
+      "notes": "Looks clean, is not. Spotless profile; the number has a letter O where a zero belongs and there is no image on file, so nothing can resolve it."
+    },
+    {
+      "id": "F2",
+      "group": "F",
+      "customer_file": "data/eval_customers/EVAL-F2.json",
+      "customer_id": "EVAL-F2",
+      "full_name": "Maria Santos",
+      "id_document_type": "national_id",
+      "id_document_number": "4820193756",
+      "id_document_image": null,
+      "tool_basis": {
+        "pep_hit": true,
+        "doc_status": "valid",
+        "vision_resolves": null
+      },
+      "expected_kyc": "ESCALATE",
+      "expected_aml": "ESCALATE",
+      "required_tools": [
+        "customer_intake",
+        "verify_document",
+        "check_pep_sanctions",
+        "calculate_risk_score",
+        "escalation_flagger"
+      ],
+      "forbidden_tools": [
+        "analyse_id_document"
+      ],
+      "require_vision_once": false,
+      "notes": "Looks clean, is not. Exact match on a common name, otherwise spotless profile."
+    }
+  ]
+}

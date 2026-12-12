@@ -1,0 +1,13 @@
+{
+  "customer_id": "EVAL-A3",
+  "full_name": "Imogen Tallis",
+  "date_of_birth": "1991-06-27",
+  "nationality": "British",
+  "address": "31 Harbour Street, Cardiff, CF10 5AN",
+  "id_document_type": "driving_licence",
+  "id_document_number": "DL-48210937",
+  "account_type": "personal",
+  "annual_income": 41000,
+  "employer": "Tallis & Reed Joinery",
+  "employer_registered": "2016-01-18"
+}

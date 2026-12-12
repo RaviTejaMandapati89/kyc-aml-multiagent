@@ -1,0 +1,13 @@
+{
+  "customer_id": "EVAL-D2",
+  "full_name": "Viktor Sokolov",
+  "date_of_birth": "1972-05-23",
+  "nationality": "British",
+  "address": "14 Regent Court, London, NW1 6XE",
+  "id_document_type": "passport",
+  "id_document_number": "GBR-927104518",
+  "account_type": "business",
+  "annual_income": 95000,
+  "employer": "Sokolov Trading Ltd",
+  "employer_registered": "2022-02-14"
+}

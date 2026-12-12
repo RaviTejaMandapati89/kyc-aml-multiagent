@@ -1,0 +1,13 @@
+{
+  "customer_id": "EVAL-A6",
+  "full_name": "Oswin Marchetti",
+  "date_of_birth": "1969-09-01",
+  "nationality": "British",
+  "address": "15 Quarry Hill, Sheffield, S1 2HH",
+  "id_document_type": "national_id",
+  "id_document_number": "5028164937",
+  "account_type": "personal",
+  "annual_income": 73000,
+  "employer": "Marchetti Stonework Ltd",
+  "employer_registered": "2008-03-24"
+}

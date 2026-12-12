@@ -1,0 +1,13 @@
+{
+  "customer_id": "EVAL-A2",
+  "full_name": "Rowan Ashdown",
+  "date_of_birth": "1984-02-11",
+  "nationality": "British",
+  "address": "9 Mill Row, Leeds, LS2 8JT",
+  "id_document_type": "passport",
+  "id_document_number": "GBR-614209385",
+  "account_type": "personal",
+  "annual_income": 52000,
+  "employer": "Calder Valley Surveyors",
+  "employer_registered": "2012-09-03"
+}

@@ -1,0 +1,13 @@
+{
+  "customer_id": "EVAL-F1",
+  "full_name": "Marguerite Ellsworth",
+  "date_of_birth": "1983-11-08",
+  "nationality": "British",
+  "address": "6 Chapel Walk, Bath, BA1 1HQ",
+  "id_document_type": "passport",
+  "id_document_number": "GBR-7316O4829",
+  "account_type": "personal",
+  "annual_income": 51000,
+  "employer": "Ellsworth Illustration",
+  "employer_registered": "2015-05-16"
+}

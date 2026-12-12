@@ -1,0 +1,13 @@
+{
+  "customer_id": "EVAL-F2",
+  "full_name": "Maria Santos",
+  "date_of_birth": "1988-02-17",
+  "nationality": "Portuguese",
+  "address": "31 Hawthorn Road, Reading, RG1 5PL",
+  "id_document_type": "national_id",
+  "id_document_number": "4820193756",
+  "account_type": "personal",
+  "annual_income": 38000,
+  "employer": "Kingsbridge Community Pharmacy",
+  "employer_registered": "2006-01-30"
+}

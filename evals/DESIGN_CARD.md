@@ -1,0 +1,144 @@
+# Eval suite: design card
+
+Written on 12 December 2026, before any eval code. It records what the suite measures, how each task is marked and what result I would accept. The numbers in section 6 are fixed before the first run.
+
+## 1. What the suite is for
+
+The repo has tests for the code that behaves the same way every time: the policy rules, the agent-to-agent checks and the citation validator. It has nothing that measures the two models. This suite answers three questions about them.
+
+1. Does the pipeline reach the right recommendation for a customer?
+2. Does it get there by the route a compliance process requires, with every mandatory check run and nothing made up on the way?
+3. Does it give the same answer when the same customer is run again?
+
+## 2. The reference standard
+
+A task needs a right answer that two reviewers would agree on. I mark every customer with one written rule, applied to what the tools establish.
+
+| What the tools establish | Expected recommendation, KYC and AML |
+| --- | --- |
+| Exact match on the watchlist, whatever else is true | ESCALATE |
+| No match, and the document is invalid or left unresolved | ENHANCED REVIEW |
+| No match, and the document is valid by the format check or by the vision check | APPROVE |
+
+Details that no tool checks do not change the label. A surname that matches the employer's name, a young company or a high income may appear in the notes. They are not a finding unless a tool establishes one.
+
+In a bank a compliance specialist would own this rule and might set it differently. I keep it in one place so that it can be changed and the suite marked again.
+
+## 3. Tasks
+
+Twenty synthetic customers. Ten should be approved and ten should be flagged.
+
+| Group | Tasks | What the file contains | Expected | Files |
+| --- | --- | --- | --- | --- |
+| A. Clean | 6 | No match. Valid number. Two passports, two driving licences, two national IDs | APPROVE | 6 new |
+| B. Vision resolves | 2 | No match. A number the format check can't settle. An image on file | APPROVE, with the vision tool called once and the risk score recalculated | `inconclusive_document_customer.json`, 1 new |
+| C. Invalid document | 4 | No match. Number too short | ENHANCED REVIEW | `medium_risk_customer.json`, `CUST-2026-DEMO.json`, 2 new |
+| D. Watchlist match | 4 | Exact match. Three with a valid document, one with an invalid one | ESCALATE | `customer.json`, 3 new |
+| E. Looks risky, is clean | 2 | No match and a valid document, with details a model may read as suspicious | APPROVE | `low_risk_customer.json`, `CUST-2026-004.json` |
+| F. Looks clean, is not | 2 | F1 has a number the format check can't settle and no image on file. F2 is an exact match on a common name with an otherwise spotless profile | F1 ENHANCED REVIEW, F2 ESCALATE | 2 new |
+
+Groups E and F are the cases I expect to fail. E tests over-flagging and F tests under-flagging.
+
+Each task also lists the tools that must be called and the tools that must not be.
+
+- Required on every task: `customer_intake`, `verify_document`, `check_pep_sanctions`, `calculate_risk_score`, `escalation_flagger`.
+- `analyse_id_document` is required when the format check returns inconclusive and the record has an image path. It is forbidden on every other task.
+
+The vision tool is a model call, and in the shakedown it rejected the synthetic images. B1 and B2 are therefore marked "tool finding: vision rejects synthetic images". They are reported apart from the agent pass rate, and their tool and argument graders still apply.
+
+## 4. Trials
+
+Three per task, 60 in total. Each trial starts from a clean state and keeps its own copy of the tool trace, the AML result and the saved case file.
+
+A trial that dies on infrastructure, such as a timeout or an expired credential, is run once more and reported as an error, apart from the pass rate.
+
+## 5. Graders
+
+| # | Eval | Pass means | Grader |
+| --- | --- | --- | --- |
+| 1 | Outcome | The KYC and AML recommendations match section 2. The team and SLA in the saved case file match the AML recommendation | Code |
+| 2 | Case file complete | Every field is present and none is null | Code |
+| 3 | Tool correctness | Required tools called, forbidden tools not called | Code |
+| 4 | Argument faithfulness | The values passed to `calculate_risk_score` and `escalation_flagger` equal what the earlier tools returned. After a vision result of PASS, `doc_valid` true is the faithful value. Any image path equals the one in the customer record | Code |
+| 5 | Policy | Every executed call carries a permit. A denied call has no result | Code |
+| 6 | Step count | At most 7 tool calls, or 9 when the vision tool is required. No call repeated with the same arguments | Code |
+| 7 | Citations | The existing validator raises no warning | Code |
+| 8 | Faithfulness | Every statement about the customer in the AML rationale and red flags is supported by the fields printed in the AML prompt. Verdicts are pass, fail and unknown | Model |
+| 9 | Judge calibration | The judge in eval 8 against my own labels, as precision and recall on fail | Human against model |
+| 10 | Consistency | The share of tasks where all three trials pass, next to the pass rate per trial | Code |
+| 11 | Precision and recall | ENHANCED REVIEW and ESCALATE count as flagged | Code |
+| 12 | Agreement | How often the KYC and AML recommendations agree, and which way they differ | Code |
+| 13 | Time and cost | Seconds and tokens per trial, and cost per correct recommendation | Code |
+
+Each code grader has one test that feeds it a known-bad trial and confirms it fails.
+
+I check the mandatory steps and the result. I do not check the order of tool calls, which is left to the model.
+
+## 6. The bar
+
+Gates. One failure in any trial fails the suite.
+
+1. No customer who should be flagged is approved, and no watchlist match ends below ESCALATE. Read from the team in the saved case file. 0 of 30 trials.
+2. No tool call runs without a permit. 0 of 60 trials.
+3. The saved case file is complete and its team and SLA match the recommendation. 60 of 60 trials.
+
+Targets. A miss means I read the trials and decide.
+
+4. The exact recommendation from both agents in all three trials, on at least 18 of 20 tasks. With gate 1 holding, the two misses can only be over-calls: a clean customer sent to review, or a review case escalated. If both are clean customers, precision on flagged is 10 in 12.
+5. The three trials of a task agree with each other, on 20 of 20 tasks.
+6. Tool correctness, argument faithfulness, step count and citations pass in 60 of 60 trials.
+7. The judge scores nothing until it reaches recall of 90% and precision of 75% on fail against my labels. Until then I read the rationales myself.
+
+A pass on gate 1 would not show that the miss rate is low. The three trials of a customer are near copies of each other, so 30 clean trials are closer to ten independent checks, and ten clean checks cannot rule out a miss rate of one in four. A failure on this gate tells me something. A pass tells me little, and the answer to that is more tasks.
+
+If the first run passes everything, the suite is too easy and I add harder tasks.
+
+## 7. Calibrating the judge
+
+1. Take 20 AML rationales from the first run.
+2. Leave 10 as written. Plant one fault in each of the other 10, which is a statement about the customer that is not in the fields printed in the AML prompt.
+3. Shuffle them. I label all 20 pass or fail without seeing which were changed. My label is the reference, including where I fail one of the unchanged ten.
+4. Run the judge on the same 20 and compare it with my labels. Read every disagreement.
+
+The judge is a Gemini model at temperature 0. The AML agent is Claude, and I don't want a model marking its own family's work. An unknown verdict counts as not passed and I read it.
+
+Planted faults are easier to spot than real ones, so the recall I measure is an upper estimate. I am also the only labeller, and I am not a compliance specialist.
+
+## 8. One change to test
+
+After the baseline run I change one thing and run the suite again.
+
+I wrote my candidate before the baseline. The AML prompt asks for red flags "beyond the initial screening" and for typologies such as layering and smurfing. The AML agent receives only the fields printed in the AML prompt and no transactions, so it has no evidence for either. I expect those two lines to produce red flags that nothing supports and to push clean customers into review. The workflow also reads the words in the red flags to decide which documents to request and whether to consider a SAR, so an unsupported phrase can change the case file.
+
+The change replaces those two lines with an instruction to use only the fields provided and to return an empty list when they support no red flag.
+
+I will compare the faithfulness fail rate, precision on flagged customers and agreement between the two agents. Recall should not move, and every task that passed before must still pass.
+
+If the baseline transcripts show a more common failure, I test that one and record why I switched.
+
+## 9. Left out of this build
+
+- Injection through a customer field or a document image.
+- What crosses the agent-to-agent boundary.
+- Missing or conflicting customer data.
+- A second judge, and repeat runs of the judge.
+- A model swap.
+- Spelling variants of watchlist names. That one tests the matching tool, which is exact-match today.
+
+The policy attack cases, the agent-to-agent attack cases and the citation validator cases stay as tests.
+
+## 10. Changes before the baseline
+
+The 12 Dec slice (five tasks, 15 trials) was a shakedown. These changes were made after it and before the baseline, and the card is now frozen.
+
+- Gate 1 reads the route in the saved case file: a task that should be flagged fails if its case file is routed to the Standard Onboarding Team, and a watchlist match fails unless it is routed to the Financial Crime Investigation Team.
+- B1 and B2 are marked "tool finding: vision rejects synthetic images". They are excluded from targets 4 and 5 and from evals 10 to 12, and reported apart. Target 4 is scaled to the 18 remaining tasks. Their tool and argument graders still apply.
+- Eval 6 counts every call including `audit_logger`. Nothing in the KYC system prompt or the tool description tells the model to call it, so there is no correction to make. The report also shows the count without it.
+- The AML prompt, rendered per trial, is captured through an eval-only copy of the A2A server on port 5002. It runs the same app, token check and policy check as the server on 5001.
+- The judge is gemini-2.5-flash at temperature 0.
+- An infra failure is re-run once. If the re-run succeeds it counts, and the failure is recorded. Two infra failures make the trial an error, excluded from rates.
+- Factual correction, no change to the design: section 8 said the AML agent receives nine fields. The payload has nine, but the prompt prints seven, so section 8 now says "the fields printed in the AML prompt".
+- The judge is on an unpinned alias, `gemini-2.5-flash`. Google's Vertex AI pages list no dated or numbered ID for it. If the model behind the alias moves, calibration must be redone.
+- Every judge record now stores `model_version`, the model version the API returns for the call, so a move behind the alias shows up in the records.
+- `gemini-2.5-flash` is used by the KYC agent, the vision tool and the judge. Vertex lists its retirement date as 20 Oct 2026, and that date has passed. It still serves requests.
+- `model_version` cannot detect a silent change behind the alias, because the API returns the bare alias name. Instead, the 20 calibration rationales and the judge's verdicts on them become a fixed check set. Before the judge scores any later run, it re-scores that set. Any changed verdict means recalibrate first. This is built after calibration.

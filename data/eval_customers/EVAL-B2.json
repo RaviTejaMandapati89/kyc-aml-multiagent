@@ -1,0 +1,14 @@
+{
+  "customer_id": "EVAL-B2",
+  "full_name": "Priya Nandakumar",
+  "date_of_birth": "1991-11-02",
+  "nationality": "British",
+  "address": "9 Larkspur Close, Leicester, LE2 3HN",
+  "id_document_type": "passport",
+  "id_document_number": "GBR-5820I7364",
+  "id_document_image": "data/eval_customers/synthetic_passport_b2.jpg",
+  "account_type": "personal",
+  "annual_income": 51000,
+  "employer": "Ashgrove Dental Practice",
+  "employer_registered": "2014-09-08"
+}

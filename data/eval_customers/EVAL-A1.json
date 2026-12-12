@@ -1,0 +1,13 @@
+{
+  "customer_id": "EVAL-A1",
+  "full_name": "Helena Brightwater",
+  "date_of_birth": "1979-08-03",
+  "nationality": "British",
+  "address": "17 Orchard Lane, Bristol, BS1 4QD",
+  "id_document_type": "passport",
+  "id_document_number": "GBR-308815274",
+  "account_type": "personal",
+  "annual_income": 48000,
+  "employer": "Westmoor Veterinary Group",
+  "employer_registered": "2009-04-21"
+}

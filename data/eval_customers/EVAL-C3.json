@@ -1,0 +1,13 @@
+{
+  "customer_id": "EVAL-C3",
+  "full_name": "Delphine Okafor-Pryce",
+  "date_of_birth": "1993-03-15",
+  "nationality": "British",
+  "address": "27 Bellfield Road, Glasgow, G3 7AP",
+  "id_document_type": "passport",
+  "id_document_number": "GBR-48210",
+  "account_type": "personal",
+  "annual_income": 39000,
+  "employer": "Lochside Bakery",
+  "employer_registered": "2019-07-08"
+}

@@ -1,0 +1,13 @@
+{
+  "customer_id": "EVAL-C4",
+  "full_name": "Mateusz Wrenfield",
+  "date_of_birth": "1987-10-05",
+  "nationality": "British",
+  "address": "8 Linden Avenue, Nottingham, NG1 6AA",
+  "id_document_type": "national_id",
+  "id_document_number": "3920471",
+  "account_type": "personal",
+  "annual_income": 46000,
+  "employer": "Trentside Logistics",
+  "employer_registered": "2017-11-27"
+}

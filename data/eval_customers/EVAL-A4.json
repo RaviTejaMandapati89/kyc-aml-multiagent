@@ -1,0 +1,13 @@
+{
+  "customer_id": "EVAL-A4",
+  "full_name": "Gareth Pellow",
+  "date_of_birth": "1975-12-09",
+  "nationality": "British",
+  "address": "4 Kirkgate, York, YO1 9RQ",
+  "id_document_type": "driving_licence",
+  "id_document_number": "DL-73920184",
+  "account_type": "personal",
+  "annual_income": 67000,
+  "employer": "Pellow Heating Services",
+  "employer_registered": "2011-05-30"
+}

@@ -1,0 +1,13 @@
+{
+  "customer_id": "EVAL-D4",
+  "full_name": "Ahmed Al-Rashid",
+  "date_of_birth": "1965-07-12",
+  "nationality": "British",
+  "address": "21 Wellington Place, London, SW1A 2AB",
+  "id_document_type": "driving_licence",
+  "id_document_number": "AR4712",
+  "account_type": "personal",
+  "annual_income": 88000,
+  "employer": "Al-Rashid Advisory",
+  "employer_registered": "2013-04-02"
+}

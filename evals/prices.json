@@ -1,0 +1,5 @@
+{
+  "_status": "UNVERIFIED. Entered from memory of list prices, USD per million tokens. Confirm against the provider price pages before quoting any cost figure.",
+  "gemini-2.5-flash": {"input": 0.30, "output": 2.50},
+  "claude-haiku-4-5 (bedrock)": {"input": 1.00, "output": 5.00}
+}
