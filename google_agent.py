@@ -43,6 +43,7 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 import policy
+from document_status import document_valid_from_trace
 from observability import log_pipeline_event, trace_agent_call
 
 PROJECT = "kyc-aml-project-488918"
@@ -242,7 +243,7 @@ def _finalise(customer_file_path: str, final_text: str, trace: list[dict],
     final_assessment = {
         "customer_id": customer.get("customer_id", os.path.splitext(os.path.basename(customer_file_path))[0]),
         "customer_name": customer.get("full_name", "UNKNOWN"),
-        "document_valid": bool(doc.get("doc_valid", False)),
+        "document_valid": document_valid_from_trace(trace),
         "pep_hit": bool(pep.get("pep_hit", False)),
         "pep_reason": pep.get("reason", "check_pep_sanctions not run"),
         "risk_tier": risk.get("risk_tier", verdict.get("risk_tier", "High")),
