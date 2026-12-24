@@ -188,7 +188,7 @@ Simpler than production in several places.
 
 I ran 20 made-up customers through the pipeline three times each to see where the two agents go wrong. The first run opened an account on an invalid document, three times out of three. The AML agent had written that the account shouldn't be activated yet, but the workflow only read its label, APPROVE.
 
-I added a rule in code and ran all 60 again. Accounts opened on an invalid document went from 3 to 0. The rule also held back two correct approvals, which I traced to a flag that ignored the image check. I fixed the flag and replayed the saved runs, but haven't run all 60 again.
+I added a rule in code and ran all 60 again. Accounts opened on an invalid document went from 3 to 0. The rule also held back two correct approvals, which I traced to a flag that ignored the image check. I fixed the flag and replayed the saved runs, but haven't done a full run since.
 
 The method, the results and the known gaps are in [evals/README.md](evals/README.md). I built the suite with Claude Code.
 
