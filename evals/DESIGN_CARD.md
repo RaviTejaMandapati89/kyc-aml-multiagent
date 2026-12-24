@@ -177,7 +177,7 @@ The 12 Dec slice (five tasks, 15 trials) was a shakedown. These changes were mad
 
 ### override-01, 24 Dec 2026
 
-Code f6a2c071, 60 trials, 0 infra errors, 0 retries, 0 case files without `final_outcome`.
+Code 9c18c20f, 60 trials, 0 infra errors, 0 retries, 0 case files without `final_outcome`.
 
 - The rule fired in 5 trials. 3 were right: C1 trials 1 to 3, where the model said APPROVE on an invalid document and the final outcome became ENHANCED REVIEW. 2 were wrong: B2 trials 1 and 2, where vision returned PASS and the model's APPROVE was the expected answer, but `document_valid` was still False, so the rule changed a right answer to ENHANCED REVIEW. This is the vision-PASS limit recorded above, now seen in real trials.
 - Gate 1, final outcome: 3 of 30 to 0 of 30. Gate 1, model: 3 of 30 in both runs, all C1. Target 4, model layer: 16 to 14 of 18 tasks. Target 4, final-outcome layer: 17 to 18 of 18. The final-outcome layer reads the AML outcome only, not KYC, so the two layers are not like for like.

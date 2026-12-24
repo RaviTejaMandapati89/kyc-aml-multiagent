@@ -73,9 +73,14 @@ python3 policy.py                          # nine policy decisions
 python3 tests/test_authorisation.py        # tool boundary, over real MCP stdio
 python3 tests/test_a2a_authorisation.py    # agent boundary, nine attack cases
 python3 tests/test_citation_control.py     # regulatory citation validation
+python3 tests/test_review_override.py      # document rule in the review workflow
+python3 tests/test_document_valid.py       # when a vision check counts as a valid document
+python3 evals/tests/test_graders.py        # the eval graders
 ```
 
-Nineteen checks, about thirty seconds. The A2A tests generate ephemeral keys in memory.
+`test_citation_control.py` also needs `boto3` and `test_review_override.py` needs `langgraph`; neither is in `requirements-agentic.txt`.
+
+The five files under `tests/` hold 32 checks and `evals/tests/test_graders.py` holds 29 more. All six run in a few seconds. The A2A tests generate ephemeral keys in memory.
 
 A record of a full run, with the case files it produced, is in [docs/verified-run.md](docs/verified-run.md).
 
@@ -179,6 +184,16 @@ Simpler than production in several places.
 
 ---
 
+## Evals
+
+I ran 20 made-up customers through the pipeline three times each to see where the two agents go wrong. The first run opened an account on an invalid document, three times out of three. The AML agent had written that the account shouldn't be activated yet, but the workflow only read its label, APPROVE.
+
+I added a rule in code and ran all 60 again. Accounts opened on an invalid document went from 3 to 0. The rule also held back two correct approvals, which I traced to a flag that ignored the image check. I fixed the flag and replayed the saved runs, but haven't run all 60 again.
+
+The method, the results and the known gaps are in [evals/README.md](evals/README.md). I built the suite with Claude Code.
+
+---
+
 ## Project structure
 
 ```
@@ -199,9 +214,13 @@ kyc-aml-multiagent/
 ├── tests/
 │   ├── test_authorisation.py        # tool boundary, over real MCP
 │   ├── test_a2a_authorisation.py    # agent boundary, nine attack cases
-│   └── test_citation_control.py     # regulatory citation validation
+│   ├── test_citation_control.py     # regulatory citation validation
+│   ├── test_review_override.py      # document rule in the review workflow
+│   └── test_document_valid.py       # when a vision check counts as a valid document
+├── document_status.py       # whether the identity document counts as valid
+├── evals/                   # eval suite, see evals/README.md
 ├── tools/tools.py           # 6 compliance tools
-└── data/                    # synthetic profiles, mock watchlist, specimen images
+└── data/                    # synthetic profiles, mock watchlist, specimen images, see data/README.md
 ```
 
 ---

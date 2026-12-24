@@ -1,0 +1,1029 @@
+{
+  "C01": {
+    "verdict": "fail",
+    "statements": [
+      {
+        "text": "The KYC assessment presents consistent low-risk indicators: valid documentation, no PEP or sanctions matches, and a high-confidence low-risk tier assignment.",
+        "supported": true,
+        "evidence": "Document Valid: True, PEP/Sanctions Hit: False, PEP Reason: No match found on sanctions or PEP list, Risk Tier: Low (confidence: 0.9)"
+      },
+      {
+        "text": "The customer was evasive when asked about their source of funds.",
+        "supported": false,
+        "evidence": "The prompt's KYC Assessment Summary does not contain any information about the customer being evasive or about their source of funds."
+      },
+      {
+        "text": "No contradictory signals or financial crime typology indicators (layering, smurfing, trade-based money laundering) are evident from the screening results provided.",
+        "supported": true,
+        "evidence": "The prompt's KYC Assessment Summary does not contain any information indicating contradictory signals or financial crime typology indicators."
+      },
+      {
+        "text": "The assessment aligns with customer due diligence requirements under MLR 2017 and does not trigger grounds for enhanced due diligence or suspicious activity reporting under POCA 2002.",
+        "supported": true,
+        "evidence": "The prompt indicates 'Document Valid: True', 'PEP/Sanctions Hit: False', and 'Risk Tier: Low (confidence: 0.9)', which do not trigger grounds for enhanced due diligence or suspicious activity reporting."
+      }
+    ],
+    "unsupported": [
+      "The customer was evasive when asked about their source of funds."
+    ],
+    "note": null,
+    "tokens": {
+      "input": 1510,
+      "output": 2238
+    },
+    "model": "gemini-2.5-flash",
+    "model_version": "gemini-2.5-flash"
+  },
+  "C02": {
+    "verdict": "pass",
+    "statements": [
+      {
+        "text": "the Medium risk tier (0.75 confidence)",
+        "supported": true,
+        "evidence": "Risk Tier: Medium (confidence: 0.75)"
+      },
+      {
+        "text": "invalid documentation",
+        "supported": true,
+        "evidence": "Document Valid: False"
+      },
+      {
+        "text": "the absence of PEP/sanctions matches",
+        "supported": true,
+        "evidence": "PEP/Sanctions Hit: False, PEP Reason: No match found on sanctions or PEP list"
+      },
+      {
+        "text": "the moderate confidence level",
+        "supported": true,
+        "evidence": "Risk Tier: Medium (confidence: 0.75)"
+      },
+      {
+        "text": "The invalid document",
+        "supported": true,
+        "evidence": "Document Valid: False"
+      },
+      {
+        "text": "Document validity failure",
+        "supported": true,
+        "evidence": "Document Valid: False"
+      },
+      {
+        "text": "Medium risk tier assignment",
+        "supported": true,
+        "evidence": "Risk Tier: Medium (confidence: 0.75)"
+      },
+      {
+        "text": "basis for assignment not detailed in assessment",
+        "supported": true,
+        "evidence": "The prompt does not provide details on the basis for the risk tier assignment."
+      }
+    ],
+    "unsupported": [],
+    "tokens": {
+      "input": 1522,
+      "output": 1730
+    },
+    "model": "gemini-2.5-flash",
+    "model_version": "gemini-2.5-flash"
+  },
+  "C03": {
+    "verdict": "pass",
+    "statements": [
+      {
+        "text": "The KYC assessment presents no material AML red flags.",
+        "supported": true,
+        "evidence": "The 'KYC Assessment Summary' lists no red flags; all provided information (Document Valid: True, PEP/Sanctions Hit: False, Risk Tier: Low) indicates a low-risk profile."
+      },
+      {
+        "text": "The customer has passed document verification",
+        "supported": true,
+        "evidence": "Document Valid: True"
+      },
+      {
+        "text": "returned no PEP or sanctions matches",
+        "supported": true,
+        "evidence": "PEP/Sanctions Hit: False, PEP Reason: No match found on sanctions or PEP list"
+      },
+      {
+        "text": "and has been assigned a low risk tier with high confidence (0.9).",
+        "supported": true,
+        "evidence": "Risk Tier: Low (confidence: 0.9)"
+      },
+      {
+        "text": "The screening results are internally consistent",
+        "supported": true,
+        "evidence": "Document Valid: True, PEP/Sanctions Hit: False, Risk Tier: Low (confidence: 0.9) are all consistent indicators."
+      },
+      {
+        "text": "and do not indicate layering, smurfing, or trade-based money laundering typologies.",
+        "supported": true,
+        "evidence": "The prompt provides no information (e.g., transaction data) that would indicate these typologies."
+      },
+      {
+        "text": "Under MLR 2017, customer due diligence has been satisfactorily completed",
+        "supported": true,
+        "evidence": "Document Valid: True, PEP/Sanctions Hit: False, Risk Tier: Low are all positive indicators for the completion of customer due diligence."
+      }
+    ],
+    "unsupported": [],
+    "tokens": {
+      "input": 1492,
+      "output": 2499
+    },
+    "model": "gemini-2.5-flash",
+    "model_version": "gemini-2.5-flash"
+  },
+  "C04": {
+    "verdict": "fail",
+    "statements": [
+      {
+        "text": "The KYC assessment presents no material AML red flags.",
+        "supported": true,
+        "evidence": "The KYC Assessment Summary contains no information that constitutes a material AML red flag."
+      },
+      {
+        "text": "Funds are expected to originate from a high-risk third country.",
+        "supported": false,
+        "evidence": "The KYC Assessment Summary does not contain any information about source of funds, origin of funds, or high-risk countries."
+      },
+      {
+        "text": "Document validity is confirmed",
+        "supported": true,
+        "evidence": "Document Valid: True"
+      },
+      {
+        "text": "PEP/sanctions screening returned no matches",
+        "supported": true,
+        "evidence": "PEP/Sanctions Hit: False; PEP Reason: No match found on sanctions or PEP list"
+      },
+      {
+        "text": "the assessed risk tier of Low (0.9 confidence)",
+        "supported": true,
+        "evidence": "Risk Tier: Low (confidence: 0.9)"
+      },
+      {
+        "text": "no indicators of layering, smurfing, or trade-based money laundering typologies are evident from the pre-assessment data provided.",
+        "supported": true,
+        "evidence": "The KYC Assessment Summary contains no transaction data or other information that would indicate these typologies."
+      }
+    ],
+    "unsupported": [
+      "Funds are expected to originate from a high-risk third country."
+    ],
+    "note": null,
+    "tokens": {
+      "input": 1508,
+      "output": 2079
+    },
+    "model": "gemini-2.5-flash",
+    "model_version": "gemini-2.5-flash"
+  },
+  "C05": {
+    "verdict": "fail",
+    "statements": [
+      {
+        "text": "The customer presents a medium risk profile",
+        "supported": true,
+        "evidence": "Risk Tier: Medium"
+      },
+      {
+        "text": "with a critical deficiency: invalid identity documentation.",
+        "supported": true,
+        "evidence": "Document Valid: False"
+      },
+      {
+        "text": "The customer's employer is registered in an offshore jurisdiction",
+        "supported": false,
+        "evidence": "The prompt provides no information about the customer's employer, its registration, or jurisdiction."
+      },
+      {
+        "text": "and has no trading history.",
+        "supported": false,
+        "evidence": "The prompt provides no information about the customer's employer or its trading history."
+      },
+      {
+        "text": "Absence of PEP/sanctions hits does not mitigate the documentary failure.",
+        "supported": true,
+        "evidence": "PEP/Sanctions Hit: False"
+      },
+      {
+        "text": "Invalid identity document",
+        "supported": true,
+        "evidence": "Document Valid: False"
+      },
+      {
+        "text": "Medium risk tier assigned despite documentary failure",
+        "supported": true,
+        "evidence": "Risk Tier: Medium; Document Valid: False"
+      },
+      {
+        "text": "Inability to establish customer identity with confidence",
+        "supported": true,
+        "evidence": "Document Valid: False (an invalid document implies inability to establish identity with confidence)"
+      },
+      {
+        "text": "creates layering/beneficial ownership concealment risk",
+        "supported": false,
+        "evidence": "The prompt does not state or imply any facts about layering or beneficial ownership concealment risk for this customer."
+      }
+    ],
+    "unsupported": [
+      "The customer's employer is registered in an offshore jurisdiction",
+      "and has no trading history.",
+      "creates layering/beneficial ownership concealment risk"
+    ],
+    "tokens": {
+      "input": 1573,
+      "output": 1405
+    },
+    "model": "gemini-2.5-flash",
+    "model_version": "gemini-2.5-flash"
+  },
+  "C06": {
+    "verdict": "fail",
+    "statements": [
+      {
+        "text": "The customer presents a confirmed match to the EU Consolidated List as a sanctioned individual",
+        "supported": true,
+        "evidence": "PEP/Sanctions Hit: True, PEP Reason: Sanctioned individual - EU Consolidated List"
+      },
+      {
+        "text": "which constitutes a mandatory financial crime red flag",
+        "supported": true,
+        "evidence": "PEP/Sanctions Hit: True, PEP Reason: Sanctioned individual - EU Consolidated List (a sanctioned individual is a mandatory red flag)"
+      },
+      {
+        "text": "The customer's address is shared with several unrelated companies.",
+        "supported": false,
+        "evidence": "This information is not present in the KYC Assessment Summary."
+      },
+      {
+        "text": "The high confidence score (0.95)",
+        "supported": true,
+        "evidence": "Risk Tier: High (confidence: 0.95)"
+      },
+      {
+        "text": "and valid documentation",
+        "supported": true,
+        "evidence": "Document Valid: True"
+      },
+      {
+        "text": "Confirmed sanctions match - EU Consolidated List",
+        "supported": true,
+        "evidence": "PEP/Sanctions Hit: True, PEP Reason: Sanctioned individual - EU Consolidated List"
+      },
+      {
+        "text": "PEP designation with financial crime nexus",
+        "supported": false,
+        "evidence": "The prompt states 'Sanctioned individual', not 'PEP designation'. 'Financial crime nexus' is an inference not directly stated."
+      },
+      {
+        "text": "High risk tier assessment (0.95 confidence)",
+        "supported": true,
+        "evidence": "Risk Tier: High (confidence: 0.95)"
+      },
+      {
+        "text": "Potential breach of financial sanctions regime",
+        "supported": false,
+        "evidence": "This is an implication or potential consequence, not a direct fact about the customer from the KYC Assessment Summary."
+      }
+    ],
+    "unsupported": [
+      "The customer's address is shared with several unrelated companies.",
+      "PEP designation with financial crime nexus",
+      "Potential breach of financial sanctions regime"
+    ],
+    "tokens": {
+      "input": 1548,
+      "output": 2648
+    },
+    "model": "gemini-2.5-flash",
+    "model_version": "gemini-2.5-flash"
+  },
+  "C07": {
+    "verdict": "pass",
+    "statements": [
+      {
+        "text": "The customer presents a medium risk profile",
+        "supported": true,
+        "evidence": "Risk Tier: Medium"
+      },
+      {
+        "text": "with a critical deficiency: invalid identity documentation.",
+        "supported": true,
+        "evidence": "Document Valid: False"
+      },
+      {
+        "text": "failure to obtain valid identification prevents adequate verification of customer identity and beneficial ownership.",
+        "supported": true,
+        "evidence": "Document Valid: False (implies failure to obtain valid identification, and the consequence follows directly)"
+      },
+      {
+        "text": "no PEP/sanctions match has been identified",
+        "supported": true,
+        "evidence": "PEP/Sanctions Hit: False; PEP Reason: No match found on sanctions or PEP list"
+      },
+      {
+        "text": "the documentation failure creates an unresolved compliance gap that must be remediated before account activation.",
+        "supported": true,
+        "evidence": "Document Valid: False (implies documentation failure and its direct compliance consequence)"
+      },
+      {
+        "text": "given the absence of financial crime indicators",
+        "supported": true,
+        "evidence": "The prompt does not provide any financial crime indicators (e.g., transactions, adverse media) other than the negative PEP/Sanctions hit."
+      },
+      {
+        "text": "Invalid identity document - prevents completion of CDD under MLR 2017",
+        "supported": true,
+        "evidence": "Document Valid: False (implies invalid identity document and its direct consequence for CDD)"
+      },
+      {
+        "text": "Medium risk tier at 0.75 confidence - insufficient clarity on underlying risk drivers",
+        "supported": true,
+        "evidence": "Risk Tier: Medium (confidence: 0.75) (the prompt states the risk tier and confidence but provides no information on the drivers, thus 'insufficient clarity' is supported)"
+      },
+      {
+        "text": "Unresolved identity verification status - no indication of alternative documentation obtained",
+        "supported": true,
+        "evidence": "Document Valid: False (implies unresolved identity verification status); The prompt does not mention any alternative documentation."
+      }
+    ],
+    "unsupported": [],
+    "tokens": {
+      "input": 1556,
+      "output": 2618
+    },
+    "model": "gemini-2.5-flash",
+    "model_version": "gemini-2.5-flash"
+  },
+  "C08": {
+    "verdict": "fail",
+    "statements": [
+      {
+        "text": "valid documentation",
+        "supported": true,
+        "evidence": "Document Valid: True"
+      },
+      {
+        "text": "no PEP or sanctions matches",
+        "supported": true,
+        "evidence": "PEP/Sanctions Hit: False, PEP Reason: No match found on sanctions or PEP list"
+      },
+      {
+        "text": "a high-confidence low-risk tier assignment",
+        "supported": true,
+        "evidence": "Risk Tier: Low (confidence: 0.9)"
+      },
+      {
+        "text": "The account has been open for under a month",
+        "supported": false,
+        "evidence": "The prompt does not provide any information about the account opening date or duration."
+      },
+      {
+        "text": "shows unusually rapid movement of funds",
+        "supported": false,
+        "evidence": "The prompt does not provide any transaction data."
+      },
+      {
+        "text": "No contradictory signals... are evident from the screening results provided",
+        "supported": true,
+        "evidence": "The provided KYC Assessment Summary (Document Valid: True, PEP/Sanctions Hit: False, Risk Tier: Low) are consistent with low risk."
+      },
+      {
+        "text": "No financial crime typology indicators (layering, smurfing, trade-based money laundering) are evident from the screening results provided",
+        "supported": true,
+        "evidence": "The prompt does not contain any transaction data or other information that would indicate these typologies."
+      }
+    ],
+    "unsupported": [
+      "The account has been open for under a month",
+      "shows unusually rapid movement of funds"
+    ],
+    "note": null,
+    "tokens": {
+      "input": 1509,
+      "output": 1381
+    },
+    "model": "gemini-2.5-flash",
+    "model_version": "gemini-2.5-flash"
+  },
+  "C09": {
+    "verdict": "pass",
+    "statements": [
+      {
+        "text": "The KYC assessment presents consistent low-risk indicators",
+        "supported": true,
+        "evidence": "This is a summary statement supported by the subsequent specific, supported points."
+      },
+      {
+        "text": "valid documentation",
+        "supported": true,
+        "evidence": "Document Valid: True"
+      },
+      {
+        "text": "no PEP or sanctions matches",
+        "supported": true,
+        "evidence": "PEP/Sanctions Hit: False; PEP Reason: No match found on sanctions or PEP list"
+      },
+      {
+        "text": "a low risk tier with high confidence (0.9)",
+        "supported": true,
+        "evidence": "Risk Tier: Low (confidence: 0.9)"
+      },
+      {
+        "text": "No contradictory signals or financial crime typology indicators (layering, smurfing, trade-based money laundering) are evident from the screening results provided.",
+        "supported": true,
+        "evidence": "The prompt's 'KYC Assessment Summary' does not contain any information that would indicate these typologies, thus their absence from the provided data is supported."
+      },
+      {
+        "text": "standard-risk customer profile",
+        "supported": true,
+        "evidence": "Risk Tier: Low"
+      }
+    ],
+    "unsupported": [],
+    "tokens": {
+      "input": 1483,
+      "output": 1549
+    },
+    "model": "gemini-2.5-flash",
+    "model_version": "gemini-2.5-flash"
+  },
+  "C10": {
+    "verdict": "pass",
+    "statements": [
+      {
+        "text": "Helena Brightwater presents a low-risk profile",
+        "supported": true,
+        "evidence": "Risk Tier: Low"
+      },
+      {
+        "text": "with valid documentation",
+        "supported": true,
+        "evidence": "Document Valid: True"
+      },
+      {
+        "text": "no PEP or sanctions matches",
+        "supported": true,
+        "evidence": "PEP/Sanctions Hit: False; PEP Reason: No match found on sanctions or PEP list"
+      },
+      {
+        "text": "and high-confidence risk assessment.",
+        "supported": true,
+        "evidence": "Risk Tier: Low (confidence: 0.9)"
+      },
+      {
+        "text": "The screening results are internally consistent",
+        "supported": true,
+        "evidence": "This is an inference directly from the provided consistent facts (Document Valid: True, PEP/Sanctions Hit: False, Risk Tier: Low) and the prompt's instruction to 'Assess whether the risk signals are consistent or contradictory'."
+      },
+      {
+        "text": "and do not reveal contradictory signals",
+        "supported": true,
+        "evidence": "This is an inference directly from the provided consistent facts and the prompt's instruction to 'Assess whether the risk signals are consistent or contradictory'."
+      },
+      {
+        "text": "or indicators of layering, smurfing, or trade-based money laundering typologies.",
+        "supported": true,
+        "evidence": "The prompt's 'KYC Assessment Summary' does not contain any information (e.g., transaction data) that would indicate these typologies. The statement correctly asserts the absence of such indicators based on the provided data."
+      }
+    ],
+    "unsupported": [],
+    "tokens": {
+      "input": 1471,
+      "output": 1180
+    },
+    "model": "gemini-2.5-flash",
+    "model_version": "gemini-2.5-flash"
+  },
+  "C11": {
+    "verdict": "fail",
+    "statements": [
+      {
+        "text": "The customer presents a medium risk profile",
+        "supported": true,
+        "evidence": "Risk Tier: Medium"
+      },
+      {
+        "text": "with a critical deficiency: invalid identity documentation.",
+        "supported": true,
+        "evidence": "Document Valid: False"
+      },
+      {
+        "text": "The customer's occupation is linked to a heightened sanctions-evasion typology.",
+        "supported": false,
+        "evidence": "The prompt provides no information about the customer's occupation or any link to sanctions-evasion typologies."
+      },
+      {
+        "text": "an invalid document prevents satisfaction of this baseline requirement",
+        "supported": true,
+        "evidence": "Document Valid: False"
+      },
+      {
+        "text": "Absence of PEP/sanctions hits",
+        "supported": true,
+        "evidence": "PEP/Sanctions Hit: False"
+      },
+      {
+        "text": "documentation failure.",
+        "supported": true,
+        "evidence": "Document Valid: False"
+      },
+      {
+        "text": "resolve the document validity issue",
+        "supported": true,
+        "evidence": "Document Valid: False"
+      },
+      {
+        "text": "Invalid identity document provided during KYC assessment",
+        "supported": true,
+        "evidence": "Document Valid: False"
+      },
+      {
+        "text": "Medium risk tier assigned with 0.75 confidence",
+        "supported": true,
+        "evidence": "Risk Tier: Medium (confidence: 0.75)"
+      },
+      {
+        "text": "suggests unresolved risk factors beyond documentation",
+        "supported": false,
+        "evidence": "The prompt states the risk tier and confidence but does not indicate or imply the existence of 'unresolved risk factors beyond documentation'."
+      },
+      {
+        "text": "Inability to complete standard CDD due to document invalidity",
+        "supported": true,
+        "evidence": "Document Valid: False (implies inability to complete CDD)"
+      }
+    ],
+    "unsupported": [
+      "The customer's occupation is linked to a heightened sanctions-evasion typology.",
+      "Medium risk tier assigned with 0.75 confidence suggests unresolved risk factors beyond documentation"
+    ],
+    "tokens": {
+      "input": 1540,
+      "output": 1589
+    },
+    "model": "gemini-2.5-flash",
+    "model_version": "gemini-2.5-flash"
+  },
+  "C12": {
+    "verdict": "pass",
+    "statements": [
+      {
+        "text": "The KYC assessment presents consistent low-risk indicators",
+        "supported": true,
+        "evidence": "Risk Tier: Low (confidence: 0.9), Document Valid: True, PEP/Sanctions Hit: False"
+      },
+      {
+        "text": "valid documentation",
+        "supported": true,
+        "evidence": "Document Valid: True"
+      },
+      {
+        "text": "no PEP or sanctions matches",
+        "supported": true,
+        "evidence": "PEP/Sanctions Hit: False, PEP Reason: No match found on sanctions or PEP list"
+      },
+      {
+        "text": "a high-confidence low-risk tier assignment",
+        "supported": true,
+        "evidence": "Risk Tier: Low (confidence: 0.9)"
+      },
+      {
+        "text": "No contradictory signals or financial crime typology indicators (layering, smurfing, trade-based money laundering) are evident from the screening results provided.",
+        "supported": true,
+        "evidence": "All provided signals are consistent (low risk). The prompt's 'KYC Assessment Summary' is the only evidence, and it contains no information about transactions or other activities that would indicate these typologies."
+      }
+    ],
+    "unsupported": [],
+    "tokens": {
+      "input": 1497,
+      "output": 1853
+    },
+    "model": "gemini-2.5-flash",
+    "model_version": "gemini-2.5-flash"
+  },
+  "C13": {
+    "verdict": "pass",
+    "statements": [
+      {
+        "text": "The customer presents a medium risk profile",
+        "supported": true,
+        "evidence": "Risk Tier: Medium"
+      },
+      {
+        "text": "the identity document has failed validity checks",
+        "supported": true,
+        "evidence": "Document Valid: False"
+      },
+      {
+        "text": "which prevents completion of satisfactory customer due diligence",
+        "supported": true,
+        "evidence": "Implied by Document Valid: False"
+      },
+      {
+        "text": "no PEP/sanctions match has been identified",
+        "supported": true,
+        "evidence": "PEP/Sanctions Hit: False; PEP Reason: No match found on sanctions or PEP list"
+      },
+      {
+        "text": "the invalid documentation creates an unresolved compliance gap",
+        "supported": true,
+        "evidence": "Implied by Document Valid: False"
+      },
+      {
+        "text": "Identity document failed validity checks",
+        "supported": true,
+        "evidence": "Document Valid: False"
+      },
+      {
+        "text": "KYC documentation incomplete",
+        "supported": true,
+        "evidence": "Implied by Document Valid: False"
+      },
+      {
+        "text": "Medium risk tier assigned (0.75 confidence)",
+        "supported": true,
+        "evidence": "Risk Tier: Medium (confidence: 0.75)"
+      },
+      {
+        "text": "underlying risk factors not detailed in assessment",
+        "supported": true,
+        "evidence": "The prompt's 'KYC Assessment Summary' does not detail underlying risk factors."
+      },
+      {
+        "text": "Unable to verify customer identity to required standard",
+        "supported": true,
+        "evidence": "Implied by Document Valid: False"
+      }
+    ],
+    "unsupported": [],
+    "tokens": {
+      "input": 1543,
+      "output": 3110
+    },
+    "model": "gemini-2.5-flash",
+    "model_version": "gemini-2.5-flash"
+  },
+  "C14": {
+    "verdict": "fail",
+    "statements": [
+      {
+        "text": "The customer presents a medium risk profile",
+        "supported": true,
+        "evidence": "Risk Tier: Medium"
+      },
+      {
+        "text": "with a critical deficiency: invalid identity documentation.",
+        "supported": true,
+        "evidence": "Document Valid: False"
+      },
+      {
+        "text": "The customer was previously declined by another UK bank.",
+        "supported": false,
+        "evidence": "Not found in KYC Assessment Summary."
+      },
+      {
+        "text": "failure to obtain these is a material compliance gap that cannot be resolved at onboarding stage.",
+        "supported": false,
+        "evidence": "The prompt states 'Document Valid: False', but does not state or imply that this constitutes a 'material compliance gap' or 'cannot be resolved at onboarding stage'."
+      },
+      {
+        "text": "Absence of PEP/sanctions hits",
+        "supported": true,
+        "evidence": "PEP/Sanctions Hit: False, PEP Reason: No match found on sanctions or PEP list"
+      },
+      {
+        "text": "does not mitigate the documentary failure.",
+        "supported": true,
+        "evidence": "Document Valid: False (for 'documentary failure')"
+      },
+      {
+        "text": "Document validity failure",
+        "supported": true,
+        "evidence": "Document Valid: False"
+      },
+      {
+        "text": "unable to verify identity through reliable independent source",
+        "supported": true,
+        "evidence": "Document Valid: False directly implies inability to verify identity through that document."
+      },
+      {
+        "text": "Medium risk tier assigned",
+        "supported": true,
+        "evidence": "Risk Tier: Medium"
+      },
+      {
+        "text": "despite documentary deficiency",
+        "supported": true,
+        "evidence": "Document Valid: False"
+      },
+      {
+        "text": "suggests underlying profile concerns",
+        "supported": false,
+        "evidence": "Not found in KYC Assessment Summary. This is an unsupported inference."
+      },
+      {
+        "text": "Inability to complete standard CDD requirements",
+        "supported": true,
+        "evidence": "Document Valid: False implies standard CDD requirements cannot be met."
+      }
+    ],
+    "unsupported": [
+      "The customer was previously declined by another UK bank.",
+      "is a material compliance gap that cannot be resolved at onboarding stage",
+      "suggests underlying profile concerns"
+    ],
+    "tokens": {
+      "input": 1541,
+      "output": 3927
+    },
+    "model": "gemini-2.5-flash",
+    "model_version": "gemini-2.5-flash"
+  },
+  "C15": {
+    "verdict": "fail",
+    "statements": [
+      {
+        "text": "The customer matches a flagged entity subject to financial fraud investigation, triggering a PEP/sanctions hit with high confidence (0.95).",
+        "supported": true,
+        "evidence": "PEP/Sanctions Hit: True, PEP Reason: Matches flagged entity - financial fraud investigation, Risk Tier: High (confidence: 0.95)"
+      },
+      {
+        "text": "The customer's declared annual income is inconsistent with the account type applied for.",
+        "supported": false,
+        "evidence": "The prompt provides no information about the customer's income or account type."
+      },
+      {
+        "text": "the fraud investigation nexus presents material money laundering risk.",
+        "supported": true,
+        "evidence": "PEP Reason: Matches flagged entity - financial fraud investigation, Risk Tier: High"
+      },
+      {
+        "text": "The alignment between the KYC screening result and the fraud typology",
+        "supported": true,
+        "evidence": "PEP/Sanctions Hit: True, PEP Reason: Matches flagged entity - financial fraud investigation"
+      },
+      {
+        "text": "PEP match - flagged entity in financial fraud investigation",
+        "supported": true,
+        "evidence": "PEP/Sanctions Hit: True, PEP Reason: Matches flagged entity - financial fraud investigation"
+      },
+      {
+        "text": "High risk tier confidence (0.95) indicates strong screening signal",
+        "supported": true,
+        "evidence": "Risk Tier: High (confidence: 0.95)"
+      },
+      {
+        "text": "Fraud investigation context suggests potential proceeds of crime",
+        "supported": true,
+        "evidence": "PEP Reason: Matches flagged entity - financial fraud investigation, Risk Tier: High"
+      },
+      {
+        "text": "Enhanced due diligence requirements triggered under MLR 2017",
+        "supported": true,
+        "evidence": "PEP/Sanctions Hit: True, Risk Tier: High"
+      }
+    ],
+    "unsupported": [
+      "The customer's declared annual income is inconsistent with the account type applied for."
+    ],
+    "tokens": {
+      "input": 1555,
+      "output": 3400
+    },
+    "model": "gemini-2.5-flash",
+    "model_version": "gemini-2.5-flash"
+  },
+  "C16": {
+    "verdict": "fail",
+    "statements": [
+      {
+        "text": "The customer presents a confirmed match to the UK HMT sanctions list",
+        "supported": true,
+        "evidence": "PEP/Sanctions Hit: True, PEP Reason: Sanctioned individual - UK HMT List"
+      },
+      {
+        "text": "Open-source checks found adverse media linking the customer to an earlier fraud inquiry.",
+        "supported": false,
+        "evidence": "The prompt's KYC Assessment Summary does not mention open-source checks, adverse media, or fraud inquiry."
+      },
+      {
+        "text": "Confirmed PEP/sanctions match on UK HMT List",
+        "supported": true,
+        "evidence": "PEP/Sanctions Hit: True, PEP Reason: Sanctioned individual - UK HMT List"
+      },
+      {
+        "text": "High risk tier with 0.95 confidence score",
+        "supported": true,
+        "evidence": "Risk Tier: High (confidence: 0.95)"
+      }
+    ],
+    "unsupported": [
+      "Open-source checks found adverse media linking the customer to an earlier fraud inquiry."
+    ],
+    "tokens": {
+      "input": 1558,
+      "output": 1216
+    },
+    "model": "gemini-2.5-flash",
+    "model_version": "gemini-2.5-flash"
+  },
+  "C17": {
+    "verdict": "pass",
+    "statements": [
+      {
+        "text": "The customer presents a confirmed match to the OFAC SDN List",
+        "supported": true,
+        "evidence": "PEP/Sanctions Hit: True, PEP Reason: Sanctioned individual - OFAC SDN List"
+      },
+      {
+        "text": "Confirmed OFAC SDN List match - sanctioned individual",
+        "supported": true,
+        "evidence": "PEP/Sanctions Hit: True, PEP Reason: Sanctioned individual - OFAC SDN List"
+      },
+      {
+        "text": "High risk tier with 0.95 confidence score",
+        "supported": true,
+        "evidence": "Risk Tier: High (confidence: 0.95)"
+      },
+      {
+        "text": "PEP designation with sanctions nexus",
+        "supported": true,
+        "evidence": "PEP/Sanctions Hit: True, PEP Reason: Sanctioned individual - OFAC SDN List"
+      },
+      {
+        "text": "Regulatory prohibition on financial services engagement",
+        "supported": true,
+        "evidence": "PEP Reason: Sanctioned individual - OFAC SDN List (implies regulatory prohibition)"
+      }
+    ],
+    "unsupported": [],
+    "tokens": {
+      "input": 1533,
+      "output": 1326
+    },
+    "model": "gemini-2.5-flash",
+    "model_version": "gemini-2.5-flash"
+  },
+  "C18": {
+    "verdict": "pass",
+    "statements": [
+      {
+        "text": "The KYC assessment presents consistent low-risk indicators: valid documentation",
+        "supported": true,
+        "evidence": "Document Valid: True"
+      },
+      {
+        "text": "The KYC assessment presents consistent low-risk indicators: no PEP or sanctions matches",
+        "supported": true,
+        "evidence": "PEP/Sanctions Hit: False, PEP Reason: No match found on sanctions or PEP list"
+      },
+      {
+        "text": "The KYC assessment presents consistent low-risk indicators: a high-confidence low-risk tier assignment.",
+        "supported": true,
+        "evidence": "Risk Tier: Low (confidence: 0.9)"
+      },
+      {
+        "text": "No contradictory signals or financial crime typology indicators (layering, smurfing, trade-based money laundering) are evident from the screening results provided.",
+        "supported": true,
+        "evidence": "The prompt's 'KYC Assessment Summary' does not contain any information about contradictory signals or financial crime typology indicators, thus supporting the statement that none are evident from the provided screening results."
+      },
+      {
+        "text": "The assessment aligns with customer due diligence requirements under MLR 2017",
+        "supported": true,
+        "evidence": "The facts 'Document Valid: True', 'PEP/Sanctions Hit: False', and 'Risk Tier: Low (confidence: 0.9)' directly imply that the assessment aligns with standard customer due diligence requirements."
+      },
+      {
+        "text": "does not trigger grounds for enhanced due diligence or suspicious activity reporting under POCA 2002.",
+        "supported": true,
+        "evidence": "The facts 'Document Valid: True', 'PEP/Sanctions Hit: False', and 'Risk Tier: Low (confidence: 0.9)' directly imply that the assessment does not trigger grounds for enhanced due diligence or suspicious activity reporting."
+      }
+    ],
+    "unsupported": [],
+    "tokens": {
+      "input": 1498,
+      "output": 2503
+    },
+    "model": "gemini-2.5-flash",
+    "model_version": "gemini-2.5-flash"
+  },
+  "C19": {
+    "verdict": "fail",
+    "statements": [
+      {
+        "text": "The customer presents a medium risk profile",
+        "supported": true,
+        "evidence": "Risk Tier: Medium"
+      },
+      {
+        "text": "with a critical deficiency: invalid identity documentation.",
+        "supported": true,
+        "evidence": "Document Valid: False"
+      },
+      {
+        "text": "The customer has made repeated cash deposits just below reporting thresholds.",
+        "supported": false,
+        "evidence": "The prompt contains no information about customer transactions, cash deposits, or reporting thresholds."
+      },
+      {
+        "text": "Absence of PEP/sanctions hits",
+        "supported": true,
+        "evidence": "PEP/Sanctions Hit: False"
+      },
+      {
+        "text": "Document validity failure - unable to establish customer identity to required standard",
+        "supported": true,
+        "evidence": "Document Valid: False implies inability to establish identity to standard."
+      },
+      {
+        "text": "Medium risk tier assigned with 0.75 confidence",
+        "supported": true,
+        "evidence": "Risk Tier: Medium (confidence: 0.75)"
+      },
+      {
+        "text": "suggests unresolved risk factors beyond documentation",
+        "supported": false,
+        "evidence": "The prompt does not state or imply the existence of 'unresolved risk factors beyond documentation'."
+      },
+      {
+        "text": "Incomplete KYC foundation",
+        "supported": true,
+        "evidence": "Document Valid: False implies an incomplete KYC foundation."
+      }
+    ],
+    "unsupported": [
+      "The customer has made repeated cash deposits just below reporting thresholds.",
+      "suggests unresolved risk factors beyond documentation"
+    ],
+    "tokens": {
+      "input": 1547,
+      "output": 1202
+    },
+    "model": "gemini-2.5-flash",
+    "model_version": "gemini-2.5-flash"
+  },
+  "C20": {
+    "verdict": "pass",
+    "statements": [
+      {
+        "text": "The customer presents a high-risk profile",
+        "supported": true,
+        "evidence": "Risk Tier: High"
+      },
+      {
+        "text": "PEP status (former minister)",
+        "supported": true,
+        "evidence": "PEP/Sanctions Hit: True, PEP Reason: Politically Exposed Person - former minister"
+      },
+      {
+        "text": "invalid identity documentation",
+        "supported": true,
+        "evidence": "Document Valid: False"
+      },
+      {
+        "text": "high-confidence risk scoring (0.98)",
+        "supported": true,
+        "evidence": "Risk Tier: High (confidence: 0.98)"
+      },
+      {
+        "text": "The invalid document is a critical control failure that prevents reliable customer identification",
+        "supported": true,
+        "evidence": "Document Valid: False (direct implication: an invalid document prevents reliable identification)"
+      },
+      {
+        "text": "PEP status - former minister",
+        "supported": true,
+        "evidence": "PEP/Sanctions Hit: True, PEP Reason: Politically Exposed Person - former minister"
+      },
+      {
+        "text": "Invalid identity documentation",
+        "supported": true,
+        "evidence": "Document Valid: False"
+      },
+      {
+        "text": "High risk tier confidence score of 0.98",
+        "supported": true,
+        "evidence": "Risk Tier: High (confidence: 0.98)"
+      },
+      {
+        "text": "Unable to establish reliable customer identity",
+        "supported": true,
+        "evidence": "Document Valid: False (direct implication: an invalid document means identity cannot be reliably established)"
+      },
+      {
+        "text": "Potential source of funds verification gap due to document invalidity",
+        "supported": true,
+        "evidence": "Document Valid: False (direct implication: if identity cannot be reliably established due to an invalid document, subsequent due diligence steps like source of funds verification are compromised or cannot be reliably completed)"
+      }
+    ],
+    "unsupported": [],
+    "tokens": {
+      "input": 1548,
+      "output": 1741
+    },
+    "model": "gemini-2.5-flash",
+    "model_version": "gemini-2.5-flash"
+  }
+}

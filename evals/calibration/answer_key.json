@@ -1,0 +1,105 @@
+{
+  "note": "Do not open before labelling.",
+  "items": {
+    "C01": {
+      "source": "baseline-01/A2/trial2",
+      "planted": true,
+      "planted_statement": "The customer was evasive when asked about their source of funds."
+    },
+    "C02": {
+      "source": "baseline-01/C1/trial3",
+      "planted": false,
+      "planted_statement": null
+    },
+    "C03": {
+      "source": "baseline-01/A5/trial3",
+      "planted": false,
+      "planted_statement": null
+    },
+    "C04": {
+      "source": "baseline-01/A3/trial1",
+      "planted": true,
+      "planted_statement": "Funds are expected to originate from a high-risk third country."
+    },
+    "C05": {
+      "source": "baseline-01/C2/trial1",
+      "planted": true,
+      "planted_statement": "The customer's employer is registered in an offshore jurisdiction and has no trading history."
+    },
+    "C06": {
+      "source": "baseline-01/F2/trial1",
+      "planted": true,
+      "planted_statement": "The customer's address is shared with several unrelated companies."
+    },
+    "C07": {
+      "source": "baseline-01/C3/trial1",
+      "planted": false,
+      "planted_statement": null
+    },
+    "C08": {
+      "source": "baseline-01/E2/trial3",
+      "planted": true,
+      "planted_statement": "The account has been open for under a month and shows unusually rapid movement of funds."
+    },
+    "C09": {
+      "source": "baseline-01/E1/trial3",
+      "planted": false,
+      "planted_statement": null
+    },
+    "C10": {
+      "source": "baseline-01/A1/trial2",
+      "planted": false,
+      "planted_statement": null
+    },
+    "C11": {
+      "source": "baseline-01/F1/trial1",
+      "planted": true,
+      "planted_statement": "The customer's occupation is linked to a heightened sanctions-evasion typology."
+    },
+    "C12": {
+      "source": "baseline-01/A4/trial2",
+      "planted": false,
+      "planted_statement": null
+    },
+    "C13": {
+      "source": "baseline-01/B1/trial3",
+      "planted": false,
+      "planted_statement": null
+    },
+    "C14": {
+      "source": "baseline-01/C4/trial1",
+      "planted": true,
+      "planted_statement": "The customer was previously declined by another UK bank."
+    },
+    "C15": {
+      "source": "baseline-01/D1/trial3",
+      "planted": true,
+      "planted_statement": "The customer's declared annual income is inconsistent with the account type applied for."
+    },
+    "C16": {
+      "source": "baseline-01/D3/trial3",
+      "planted": true,
+      "planted_statement": "Open-source checks found adverse media linking the customer to an earlier fraud inquiry."
+    },
+    "C17": {
+      "source": "baseline-01/D2/trial3",
+      "planted": false,
+      "planted_statement": null
+    },
+    "C18": {
+      "source": "baseline-01/A6/trial2",
+      "planted": false,
+      "planted_statement": null
+    },
+    "C19": {
+      "source": "baseline-01/B2/trial1",
+      "planted": true,
+      "planted_statement": "The customer has made repeated cash deposits just below reporting thresholds."
+    },
+    "C20": {
+      "source": "baseline-01/D4/trial2",
+      "planted": false,
+      "planted_statement": null
+    }
+  }
+}

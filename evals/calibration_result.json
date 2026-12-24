@@ -1,0 +1,24 @@
+{
+  "n": 20,
+  "unknown_counted_as_not_passed": true,
+  "tp": 7,
+  "fp": 3,
+  "fn": 0,
+  "tn": 10,
+  "precision_on_fail": 0.7,
+  "recall_on_fail": 1.0,
+  "strict": {
+    "tp": 7,
+    "fp": 3,
+    "fn": 0,
+    "tn": 10,
+    "precision_on_fail": 0.7,
+    "recall_on_fail": 1.0
+  },
+  "judge_model": "gemini-2.5-flash",
+  "disagreement_ids": [
+    "C01",
+    "C04",
+    "C05"
+  ]
+}
