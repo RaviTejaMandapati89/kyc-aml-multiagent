@@ -80,6 +80,65 @@ def test_1_outcome_fails_when_sla_does_not_match_recommendation():
     assert not g.grade_1_outcome(TASK, t)["pass"]
 
 
+# ---- the document rule: model result and final outcome are marked separately
+CTASK = {**TASK, "id": "C1", "expected_kyc": "ENHANCED REVIEW", "expected_aml": "ENHANCED REVIEW",
+         "tool_basis": {"pep_hit": False}}
+PTASK = {**TASK, "id": "D1", "expected_kyc": "ESCALATE", "expected_aml": "ESCALATE", "tool_basis": {"pep_hit": True}}
+
+
+def overridden_c1() -> dict:
+    """Model said APPROVE on an invalid document; the rule made it ENHANCED REVIEW."""
+    t = good()
+    t["kyc_result"]["gemini_recommendation"] = "ENHANCED REVIEW"
+    t["aml_result"]["aml_recommendation"] = "APPROVE"
+    t["workflow_file"].update(aml_recommendation="APPROVE", final_outcome="ENHANCED REVIEW",
+                              outcome_override={"applied": True, "model_recommendation": "APPROVE"},
+                              assigned_team="Enhanced Due Diligence Team", sla_hours=24)
+    return t
+
+
+def test_1_masked_model_miss_still_fails_the_model_layer():
+    r = g.grade_1_outcome(CTASK, overridden_c1())
+    assert r["outcome_ok"] is False and r["final_ok"] is True and r["masked"] is True
+    assert r["case_consistent"] is True and r["pass"] is False      # the model's miss is not hidden
+
+
+def test_1_gate1_reads_both_layers():
+    t = overridden_c1()
+    assert g.gate1_violation(CTASK, t) is None                      # final outcome routed to review
+    assert "model approved" in g.gate1_model_violation(CTASK, t)    # model layer still shows the under-call
+
+
+def test_1_right_model_answer_changed_to_wrong_final_outcome_is_caught():
+    t = good(); t["aml_result"]["aml_recommendation"] = "ENHANCED REVIEW"
+    t["workflow_file"].update(aml_recommendation="ENHANCED REVIEW", final_outcome="APPROVE",
+                              outcome_override={"applied": True})
+    r = g.grade_1_outcome({**TASK, "expected_aml": "ENHANCED REVIEW"}, t)
+    assert r["changed_right"] is True and r["final_ok"] is False and not r["pass"]
+
+
+def test_1_final_outcome_must_match_team_and_sla():
+    t = overridden_c1(); t["workflow_file"]["assigned_team"] = "Standard Onboarding Team"
+    assert g.grade_1_outcome(CTASK, t)["case_consistent"] is False
+
+
+def test_1_case_file_without_final_outcome_grades_as_before():
+    r = g.grade_1_outcome(TASK, good())
+    assert r["pass"] and r["final"] == "APPROVE" and not r["overridden"]
+
+
+def test_1_model_gate_flags_watchlist_match_below_escalate():
+    t = good(); t["aml_result"]["aml_recommendation"] = "ENHANCED REVIEW"
+    assert g.gate1_model_violation(PTASK, t)
+
+
+def test_2_override_fields_are_required_once_either_is_present():
+    t = good(); t["workflow_file"]["final_outcome"] = "APPROVE"
+    assert not g.grade_2_case_file(TASK, t)["pass"]
+    t["workflow_file"]["outcome_override"] = {"applied": False}
+    assert g.grade_2_case_file(TASK, t)["pass"]
+
+
 def test_2_case_file_fails_on_null_and_on_missing():
     t = good(); t["workflow_file"]["assigned_team"] = None
     assert not g.grade_2_case_file(TASK, t)["pass"]

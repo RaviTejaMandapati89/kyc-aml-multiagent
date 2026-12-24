@@ -167,3 +167,10 @@ The 12 Dec slice (five tasks, 15 trials) was a shakedown. These changes were mad
 - Why not "always take the stricter answer": on C3 the KYC agent over-called ESCALATE and the AML agent correctly brought it down to ENHANCED REVIEW.
 - What I expect: no account opened on an invalid document. The AML agent will still say APPROVE on C1, because the model and prompt haven't changed.
 - Not in this change: taking the customer's name out of the AML prompt. That is the next one to test.
+
+### Document rule: how it is built and what it cannot see, 24 Dec 2026
+
+- `review_graph.apply_document_rule` runs at the start of the workflow. If the AML recommendation is APPROVE and `document_valid` is not true, the outcome the workflow acts on becomes ENHANCED REVIEW, with the Enhanced Due Diligence Team, a 24 hour SLA and a request for valid identification. ESCALATE and ENHANCED REVIEW are never changed.
+- `aml_recommendation` keeps the model's answer. The case file adds `final_outcome` and `outcome_override`, and the override is in the case file's audit trail and the audit log (`AML_RECOMMENDATION_OVERRIDDEN`).
+- The suite marks the two layers separately. Model layer: the AML recommendation against section 2, defined as in baseline-01. Final-outcome layer: `final_outcome` and the saved team and SLA. Gate 1 is reported at both layers. The report lists "rule caught the model" and "rule changed a right answer" even when empty.
+- Limit: `document_valid` comes from the format check only (`google_agent.py`, `doc.get("doc_valid")`). A vision PASS does not update it. Section 2 says a document valid by the vision check should be APPROVE, so a real vision PASS would be sent to ENHANCED REVIEW by this rule. Not seen in baseline-01, where vision rejected the synthetic images in B1 and B2. Not fixed in this change.

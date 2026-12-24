@@ -29,3 +29,7 @@ MAX_CALLS_WITH_VISION = 9
 CASE_FILE_FIELDS = ["customer_id", "customer_name", "aml_recommendation", "assigned_team",
                     "review_outcome", "sar_required", "documents_requested", "sla_hours",
                     "audit_trail"]
+
+# Written by review_graph.final_summary since the document rule. aml_recommendation
+# stays the model's answer; final_outcome is what the workflow acted on.
+OVERRIDE_FIELDS = ["final_outcome", "outcome_override"]

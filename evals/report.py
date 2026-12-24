@@ -57,10 +57,16 @@ def build(run: str):
         why = g.gate1_violation(task, t)
         if why:
             g1_viol.append((task["id"], t["trial"], why))
+    g1m_viol = []
+    for task, t in flagged_trials:
+        why = g.gate1_model_violation(task, t)
+        if why:
+            g1m_viol.append((task["id"], t["trial"], why))
     g2_viol = [(k) for k, v in graded.items() if not v["5_policy"]["pass"]]
     g3_viol = [k for k, v in graded.items() if not (v["1_outcome"]["case_consistent"] and v["2_case_file"]["pass"])]
     gates = [
-        ("1", "No flagged customer approved; no watchlist match below ESCALATE", f"{len(g1_viol)} of {len(flagged_trials)} flagged-task trials", (not g1_viol) if flagged_trials else None),
+        ("1, final outcome", "No flagged customer approved; no watchlist match below ESCALATE, read from the saved case file", f"{len(g1_viol)} of {len(flagged_trials)} flagged-task trials", (not g1_viol) if flagged_trials else None),
+        ("1, model", "Same gate on the AML agent's own recommendation, before the document rule", f"{len(g1m_viol)} of {len(flagged_trials)} flagged-task trials", (not g1m_viol) if flagged_trials else None),
         ("2", "No tool call without a permit", f"{len(g2_viol)} of {len(all_trials)} trials", not g2_viol),
         ("3", "Case file complete; team and SLA match the recommendation", f"{len(all_trials) - len(g3_viol)} of {len(all_trials)} trials", not g3_viol),
     ]
@@ -71,6 +77,9 @@ def build(run: str):
     task_ok = [bool(trials) and all(graded[(task["id"], t["trial"])]["1_outcome"]["outcome_ok"] for t in trials) for task, trials in agent_counted]
     misses = len(task_ok) - sum(task_ok)
     allowed = math.floor(len(task_ok) * (CARD_TASKS - 18) / CARD_TASKS)   # card: 2 misses of 20, scaled
+    final_ok_t = [bool(trials) and all(graded[(task["id"], t["trial"])]["1_outcome"]["final_ok"]
+                                       and graded[(task["id"], t["trial"])]["1_outcome"]["case_consistent"] for t in trials)
+                  for task, trials in agent_counted]
     cons_all = {task["id"]: g.grade_10_consistency(task, trials) for task, trials in counted}
     cons = {task["id"]: cons_all[task["id"]] for task, _ in agent_counted}
     t5 = sum(c["identical_recommendations"] for c in cons.values())
@@ -86,6 +95,8 @@ def build(run: str):
     targets = [
         ("4", "Exact recommendation from both agents in all trials, on 18 of 20 tasks",
          f"{sum(task_ok)} of {len(task_ok)} tasks (scaled limit: at most {allowed} miss)", misses <= allowed),
+        ("4, final outcome", "Same target on the final outcome and the case file (agent tasks)",
+         f"{sum(final_ok_t)} of {len(final_ok_t)} tasks (scaled limit: at most {allowed} miss)", (len(final_ok_t) - sum(final_ok_t)) <= allowed),
         ("5", "The trials of a task agree, on 20 of 20 tasks", f"{t5} of {len(cons)} tasks", t5 == len(cons)),
         ("6", "Tools, arguments, steps and citations pass in every trial",
          ", ".join(f"{k.split('_',1)[1]} {v}/{n}" for k, v in t6_each.items()) + f"; all four {n_pass('3_tools','4_arguments','6_steps','7_citations')}/{n}",
@@ -138,6 +149,24 @@ def build(run: str):
     L.append("\n## Targets (a miss means read the trials)\n\n| # | Target | Result | Mark |\n|---|---|---|---|")
     for no, name, val, ok in targets:
         L.append(f"| {no} | {name} | {val} | {mark(ok, prov and no != '7')} |")
+
+    # ---- the document rule, both ways. Shown even when empty.
+    layers = [(task, t, g.outcome_layers(task, t)) for task, t in all_trials]
+    n_over = sum(l["overridden"] for _, _, l in layers)
+    n_legacy = sum(1 for _, t in all_trials if "final_outcome" not in (t.get("workflow_file") or {}))
+    L.append("\n## Document rule\n")
+    L.append(f"Overrides applied: {n_over} of {len(all_trials)} trials. Trials whose case file has no final_outcome (written before the rule): {n_legacy}. "
+             "Model recommendation and final outcome are marked separately above; neither is credited to the other.\n")
+    for title, key in (("Rule caught the model (model wrong, final outcome right)", "masked"),
+                       ("Rule changed a right answer (model right, final outcome wrong)", "changed_right")):
+        rows = [(task, t, l) for task, t, l in layers if l[key]]
+        L.append(f"**{title}: {len(rows)} trials**\n")
+        L.append("| Task | # | Expected | Model said | Final outcome | Overridden |\n|---|---|---|---|---|---|")
+        for task, t, l in rows:
+            L.append(f"| {task['id']} | {t['trial']} | {task['expected_aml']} | {l['model']} | {l['final']} | {'yes' if l['overridden'] else 'no'} |")
+        if not rows:
+            L.append("| none | | | | | |")
+        L.append("")
 
     if finding_counted:
         L.append("\n## Tool findings (reported apart from the agent pass rate)\n")

@@ -27,6 +27,52 @@ class ReviewState(TypedDict):
     documents_requested: list
     workflow_complete: bool
     audit_trail: list
+    final_outcome: str
+    outcome_override: dict
+
+
+# ── Document rule ─────────────────────────────────────────────────────────────
+
+# SLA for ENHANCED REVIEW, as set in the AML prompt (72 APPROVE / 24 / 4).
+ENHANCED_REVIEW_SLA_HOURS = 24
+ID_REQUEST = "Valid government-issued photo ID"
+
+
+def apply_document_rule(state: ReviewState) -> ReviewState:
+    """An account is never opened on a document that is not verified.
+
+    If the AML agent says APPROVE and document_valid is not True, the outcome the
+    workflow acts on becomes ENHANCED REVIEW. The agent's own recommendation stays
+    in aml_recommendation, unchanged; the override and its reason are recorded in
+    outcome_override, the audit trail and the audit log. Only APPROVE is changed:
+    ESCALATE and ENHANCED REVIEW are never lowered or altered.
+    """
+    model_rec = state["aml_recommendation"]
+    state["final_outcome"] = model_rec
+    state["outcome_override"] = {"applied": False}
+
+    if model_rec == "APPROVE" and state.get("document_valid") is not True:
+        reason = ("document_valid is not true; an account cannot be opened without "
+                  "verified identification")
+        state["final_outcome"] = "ENHANCED REVIEW"
+        state["sla_hours"] = ENHANCED_REVIEW_SLA_HOURS
+        state["outcome_override"] = {
+            "applied": True,
+            "model_recommendation": model_rec,
+            "final_outcome": "ENHANCED REVIEW",
+            "reason": reason,
+        }
+        state["audit_trail"].append(
+            f"OVERRIDE: AML recommendation {model_rec} changed to ENHANCED REVIEW — {reason}")
+        audit_logger("AML_RECOMMENDATION_OVERRIDDEN", {
+            "customer_id": state["customer_id"],
+            "model_recommendation": model_rec,
+            "final_outcome": "ENHANCED REVIEW",
+            "document_valid": state.get("document_valid"),
+            "reason": reason,
+        })
+        print(f"  OVERRIDE: {model_rec} -> ENHANCED REVIEW ({reason})")
+    return state
 
 
 # ── Node 1: Receive and validate the decision ─────────────────────────────────
@@ -50,13 +96,13 @@ def receive_decision(state: ReviewState) -> ReviewState:
     state["review_outcome"] = ""
     state["workflow_complete"] = False
 
-    return state
+    return apply_document_rule(state)
 
 
 # ── Node 2: Route by risk ─────────────────────────────────────────────────────
 
 def route_by_risk(state: ReviewState) -> Literal["approve", "enhanced_review", "escalate"]:
-    recommendation = state["aml_recommendation"]
+    recommendation = state["final_outcome"]
     print(f"\n[NODE 2] Routing {state['customer_name']} — {recommendation}")
 
     if recommendation == "APPROVE":
@@ -98,10 +144,12 @@ def process_enhanced_review(state: ReviewState) -> ReviewState:
 
     # Determine which documents to request based on red flags
     docs_needed = []
+    if state["outcome_override"].get("applied"):
+        docs_needed.append(ID_REQUEST)
     for flag in state["red_flags"]:
         flag_lower = flag.lower()
         if "document" in flag_lower or "identification" in flag_lower:
-            docs_needed.append("Valid government-issued photo ID")
+            docs_needed.append(ID_REQUEST)
         if "beneficial ownership" in flag_lower or "ownership" in flag_lower:
             docs_needed.append("Companies House extract")
             docs_needed.append("Beneficial ownership declaration")
@@ -187,6 +235,8 @@ def final_summary(state: ReviewState) -> ReviewState:
         "customer_id": state["customer_id"],
         "customer_name": state["customer_name"],
         "aml_recommendation": state["aml_recommendation"],
+        "final_outcome": state["final_outcome"],
+        "outcome_override": state["outcome_override"],
         "assigned_team": state["assigned_team"],
         "review_outcome": state["review_outcome"],
         "sar_required": state["sar_required"],

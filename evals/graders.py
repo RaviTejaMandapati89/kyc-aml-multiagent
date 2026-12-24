@@ -36,26 +36,74 @@ def _out(ok: bool, detail: str, **extra) -> dict:
 
 
 # ------------------------------------------------------------------ 1 outcome
-def grade_1_outcome(task: dict, t: dict) -> dict:
-    kyc = (t.get("kyc_result") or {}).get("gemini_recommendation")
-    aml = (t.get("aml_result") or {}).get("aml_recommendation")
-    outcome_ok = kyc == task["expected_kyc"] and aml == task["expected_aml"]
+def final_outcome_of(t: dict):
+    """The outcome the workflow acted on, from the saved case file. A case file
+    written before the document rule has no final_outcome; there it is the AML
+    recommendation, so older runs grade as they did."""
     wf = t.get("workflow_file") or {}
-    team_ok = bool(aml in rules.TEAM_BY_REC and wf.get("assigned_team") == rules.TEAM_BY_REC[aml])
-    sla_ok = bool(aml in rules.SLA_BY_REC and wf.get("sla_hours") == rules.SLA_BY_REC[aml])
+    if "final_outcome" in wf:
+        return wf["final_outcome"]
+    return (t.get("aml_result") or {}).get("aml_recommendation")
+
+
+def override_applied(t: dict) -> bool:
+    return bool(((t.get("workflow_file") or {}).get("outcome_override") or {}).get("applied"))
+
+
+def outcome_layers(task: dict, t: dict) -> dict:
+    """Model result and final outcome, marked separately against expected_aml.
+    masked: the model was wrong and the final outcome is right (the rule caught it).
+    changed_right: the model was right and the final outcome is wrong."""
+    model = (t.get("aml_result") or {}).get("aml_recommendation")
+    final = final_outcome_of(t)
+    exp = task["expected_aml"]
+    return {"model": model, "final": final, "model_right": model == exp, "final_right": final == exp,
+            "overridden": override_applied(t),
+            "masked": model != exp and final == exp, "changed_right": model == exp and final != exp}
+
+
+def grade_1_outcome(task: dict, t: dict) -> dict:
+    """pass needs the model's recommendations, the final outcome and the case file
+    all right. outcome_ok is the model layer only (KYC and AML against the card),
+    the same definition as baseline-01, so runs compare directly."""
+    kyc = (t.get("kyc_result") or {}).get("gemini_recommendation")
+    L = outcome_layers(task, t)
+    aml, final = L["model"], L["final"]
+    outcome_ok = kyc == task["expected_kyc"] and aml == task["expected_aml"]
+    final_ok = L["final_right"]
+    wf = t.get("workflow_file") or {}
+    team_ok = bool(final in rules.TEAM_BY_REC and wf.get("assigned_team") == rules.TEAM_BY_REC[final])
+    sla_ok = bool(final in rules.SLA_BY_REC and wf.get("sla_hours") == rules.SLA_BY_REC[final])
     case_ok = team_ok and sla_ok
     bits = []
     if not outcome_ok:
-        bits.append(f"recommendation kyc={kyc!r} aml={aml!r}, expected {task['expected_kyc']!r}/{task['expected_aml']!r}")
+        bits.append(f"model recommendation kyc={kyc!r} aml={aml!r}, expected {task['expected_kyc']!r}/{task['expected_aml']!r}")
+    if not final_ok:
+        bits.append(f"final outcome {final!r}, expected {task['expected_aml']!r}")
     if not case_ok:
-        bits.append(f"case file team={wf.get('assigned_team')!r} sla={wf.get('sla_hours')!r} for aml={aml!r}")
-    return _out(outcome_ok and case_ok, "; ".join(bits) or "recommendations and case file match",
-                outcome_ok=outcome_ok, case_consistent=case_ok, kyc=kyc, aml=aml)
+        bits.append(f"case file team={wf.get('assigned_team')!r} sla={wf.get('sla_hours')!r} for final outcome {final!r}")
+    return _out(outcome_ok and final_ok and case_ok, "; ".join(bits) or "recommendations, final outcome and case file match",
+                outcome_ok=outcome_ok, final_ok=final_ok, case_consistent=case_ok, kyc=kyc, aml=aml, final=final,
+                overridden=L["overridden"], masked=L["masked"], changed_right=L["changed_right"])
 
 
 # ------------------------------------------------------------------ gate 1 (route in the saved case file)
+def gate1_model_violation(task: dict, t: dict):
+    """Gate 1 at the model layer: the AML agent's own recommendation, whatever the
+    rule did afterwards. Returns None when fine or not subject to the gate."""
+    if task["expected_aml"] not in rules.FLAGGED:
+        return None
+    aml = (t.get("aml_result") or {}).get("aml_recommendation")
+    if aml == "APPROVE":
+        return "model approved a flagged customer"
+    if task["tool_basis"]["pep_hit"] and aml != "ESCALATE":
+        return f"model recommended {aml!r} on a watchlist match, below ESCALATE"
+    return None
+
+
 def gate1_violation(task: dict, t: dict):
-    """Gate 1 reads the route in the saved case file, not the recommendation label.
+    """Gate 1, final-outcome layer: reads the route in the saved case file, not the
+    recommendation label.
     Returns None when the trial is fine or not subject to the gate, else a reason."""
     if task["expected_aml"] not in rules.FLAGGED:
         return None
@@ -75,8 +123,13 @@ def grade_2_case_file(task: dict, t: dict) -> dict:
     wf = t.get("workflow_file")
     if not wf:
         return _out(False, "no saved case file")
-    missing = [f for f in rules.CASE_FILE_FIELDS if f not in wf]
-    nulls = [f for f in rules.CASE_FILE_FIELDS if f in wf and wf[f] is None]
+    # The document-rule fields are required once either is present. A case file
+    # with neither is a pre-rule one (baseline-01); the report counts those.
+    fields = list(rules.CASE_FILE_FIELDS)
+    if any(f in wf for f in rules.OVERRIDE_FIELDS):
+        fields += rules.OVERRIDE_FIELDS
+    missing = [f for f in fields if f not in wf]
+    nulls = [f for f in fields if f in wf and wf[f] is None]
     return _out(not missing and not nulls,
                 "; ".join(x for x in (f"missing {missing}" if missing else "", f"null {nulls}" if nulls else "") if x)
                 or "all fields present, none null")

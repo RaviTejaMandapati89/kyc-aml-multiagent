@@ -181,8 +181,14 @@ def run_full_assessment(customer_file_path: str) -> dict:
         "customer_name": kyc_result["customer_name"],
         "kyc_recommendation": kyc_result["gemini_recommendation"],
         "aml_recommendation": aml_result.get("aml_recommendation", "UNKNOWN"),
+        # aml_recommendation is the model's answer. final_outcome is what the
+        # workflow acted on; they differ only when the document rule overrode it.
+        "final_outcome": workflow_result.get("final_outcome"),
+        "outcome_override": workflow_result.get("outcome_override"),
         "risk_tier": kyc_result["risk_tier"],
-        "sla_hours": aml_result.get("sla_hours", kyc_result["sla_hours"]),
+        # The workflow's SLA, which the document rule may have changed.
+        "sla_hours": workflow_result.get("sla_hours",
+                                         aml_result.get("sla_hours", kyc_result["sla_hours"])),
         "a2a_used": True,
         "a2a_task_id": task_result.get("task_id"),
         "workflow_status": "complete" if workflow_result.get("workflow_complete")
