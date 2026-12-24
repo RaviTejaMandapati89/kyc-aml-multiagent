@@ -142,3 +142,28 @@ The 12 Dec slice (five tasks, 15 trials) was a shakedown. These changes were mad
 - Every judge record now stores `model_version`, the model version the API returns for the call, so a move behind the alias shows up in the records.
 - `gemini-2.5-flash` is used by the KYC agent, the vision tool and the judge. Vertex lists its retirement date as 20 Oct 2026, and that date has passed. It still serves requests.
 - `model_version` cannot detect a silent change behind the alias, because the API returns the bare alias name. Instead, the 20 calibration rationales and the judge's verdicts on them become a fixed check set. Before the judge scores any later run, it re-scores that set. Any changed verdict means recalibrate first. This is built after calibration.
+
+### Calibration result, 24 Dec 2026
+
+- 20 rationales, 10 with a false statement planted by a script. I labelled all 20 before opening the answer key.
+- Judge against my blind labels: recall 1.00, precision 0.70 on fail (7 true, 3 false, 0 missed). Precision is below the 0.75 bar.
+- Disagreements: C01, C04 and C05. I passed all three. On review I agree with the judge.
+- Answer key: the judge matched all 10 planted faults with 0 false alarms. I caught 7 of 10 blind and missed C01, C04 and C05, all in my first five rows.
+- Neither of us failed any of the 10 unplanted rationales.
+- Limits: planted faults are easier to spot than real ones, 20 is a small set, and I am the only labeller.
+- Rule gap: the faithfulness rule doesn't separate facts from assessments. Next version: a fact must be in the nine fields, and an assessment must follow from facts that are.
+
+### What the C1 transcripts showed, 24 Dec 2026
+
+- C1 has an invalid document. The KYC agent said ENHANCED REVIEW. The AML agent was told the document was invalid and said APPROVE in 3 of 3 trials.
+- Its recommended actions said not to activate the account until a valid document was verified. The workflow read only the label and authorised the account opening.
+- There is no label for a conditional approval, and the prompt doesn't define the three labels.
+- C1, C2 and C4 had the same AML prompt apart from the customer's name. C1 was approved in 3 of 3 trials. C2 and C4 went to ENHANCED REVIEW in 3 of 3 each. This shows the decision is fragile. It is too small a set to show bias.
+
+### Change chosen, 24 Dec 2026
+
+- The change: a rule in code that an unverified document can never lead to an opened account.
+- Why I switched from the typology prompt change: none of the 10 unplanted rationales failed on faithfulness, and C1 opened an account on an invalid document in 3 of 3 trials.
+- Why not "always take the stricter answer": on C3 the KYC agent over-called ESCALATE and the AML agent correctly brought it down to ENHANCED REVIEW.
+- What I expect: no account opened on an invalid document. The AML agent will still say APPROVE on C1, because the model and prompt haven't changed.
+- Not in this change: taking the customer's name out of the AML prompt. That is the next one to test.
